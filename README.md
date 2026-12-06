@@ -38,3 +38,25 @@ assets/               ảnh minh họa
 
 
 dòng chảy hiển thị tư liệu & video của mốc đang xem**, kèm nút thêm cho giáo viên và liên kết tới mục Khác.
+
+## Chức năng chính
+Khách
+Trang chủ giới thiệu chương trình, dải mốc lịch sử nổi bật.
+Xem thử trục thời gian công khai, lọc theo giai đoạn/mạch kiến thức, tìm kiếm.
+Đăng ký tài khoản học sinh (chọn lớp) và tự đăng nhập sau khi đăng ký.
+Học sinh
+Dashboard tiến độ: điểm quiz cao nhất, bài đã nộp, bài chờ chấm, trục thời gian cá nhân.
+Trục thời gian tương tác + bộ sưu tập của tôi.
+Sơ đồ nhân quả: phóng to 80/100/120%, truy vết chuỗi liên kết.
+Quiz 10 câu: tiến trình, chọn đáp án, chấm điểm, xem giải thích, giới hạn số lượt.
+Nộp bài tự luận: chọn bài, đếm ký tự, trạng thái chờ chấm / đã chấm / bị trả lại, xem nhận xét.
+Giáo viên
+Dashboard lớp phụ trách: tiến độ nộp bài, điểm quiz trung bình, học sinh cần hỗ trợ.
+Quản lý sự kiện: thêm/sửa, lọc theo giai đoạn, tìm kiếm.
+Dựng trục thời gian: chọn sự kiện, xem trước, lưu nháp/công bố/lưu trữ.
+Dựng sơ đồ nhân quả: tạo/xóa liên kết kèm quan hệ, độ mạnh, giải thích.
+Giao & chấm bài: tạo bài, hạn nộp, mở/đóng nhận bài, chấm điểm và trả bài.
+Quản trị viên
+Dashboard hệ thống: tài khoản, lớp, sự kiện, bài chờ chấm, nhật ký hoạt động.
+Quản lý tài khoản: tạo/sửa/khóa/mở khóa/đặt lại mật khẩu/xóa, gán lớp; tổ chức lớp học.
+Cấu hình nội dung: giáo trình 3 quyển (ẩn/hiện bài theo phiên), CRUD giai đoạn lịch sử, thiết lập hệ thống, đặt lại dữ liệu mẫu.
