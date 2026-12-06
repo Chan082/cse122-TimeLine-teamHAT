@@ -8,7 +8,7 @@
 | --- | --- |
 | Tên dự án | Sử Việt — TimeLine học Lịch sử THPT |
 | Học phần | CSE122 — Phát triển ứng dụng web cơ bản |
-| Nhóm | 3 sinh viên (SV1, SV2, SV3) |
+| Nhóm | 3 sinh viên (Trần Thanh Huyền, Phan Lê Thục Anh, Đặng Phương Trang) |
 | Thời gian | 06/12/2026 – 15/01/2027 (4 mốc) |
 | Hình thức | Website đa vai trò, frontend + dữ liệu cục bộ |
 
@@ -95,5 +95,4 @@ Xây dựng một website học Lịch sử **trực quan, tương tác, có ph�
 | --- | --- |
 | Lệch giao diện Figma | Đối chiếu từng màn hình với bản React; không đổi token màu/font |
 | Dữ liệu LocalStorage không đồng bộ giữa 2 bản | Một `db.json` + mock API chung, sinh `seed.js` tự động |
-| Trễ mốc 4 | Giữ khối lượng Mốc 1–3 đóng gói sớm; Mốc 4 chỉ còn video + báo cáo |
 | Thành viên thiếu commit JS | Phân công module rõ ràng, mỗi người sở hữu file JS riêng |
