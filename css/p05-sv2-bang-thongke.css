@@ -1,0 +1,15 @@
+/* [SV2] bang-thongke — dòng 316–329 của style.css gốc */
+/* -------------------------------- Tables -------------------------------- */
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; padding: 12px 14px; background: var(--paper-2); font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); font-weight: 700; white-space: nowrap; }
+td { padding: 12px 14px; border-top: 1px solid var(--line-soft); color: var(--ink-2); vertical-align: middle; }
+tr:hover td { background: color-mix(in srgb, var(--paper-2) 55%, transparent); }
+.code-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11.5px; padding: 3px 8px; border-radius: 7px; background: var(--paper-2); color: var(--ink); letter-spacing: .02em; }
+
+/* -------------------------------- Stats -------------------------------- */
+.stat { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+.stat span { display: block; font-size: 10.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); }
+.stat strong { display: block; margin-top: 8px; font-family: var(--serif); font-size: 28px; color: var(--ink); line-height: 1; }
+.stat small { display: block; margin-top: 6px; font-size: 11.5px; color: var(--muted); }
+
