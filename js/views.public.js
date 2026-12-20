@@ -2,7 +2,7 @@
 (function () {
   const S = SV.store, U = SV.ui, esc = U.esc;
 
-  const FEATURED = ['10.5.1', '11.1.3', '11.6.4', '12.3.3', '12.4.3', '12.6.1'];
+  const FEATURED = ['10.5.1', '11.1.3', '11.6.4', '12.3.3', '12.4.3', '10.1.1'];
 
   function viewHome(params, user) {
     const featured = FEATURED.map((id) => S.lessonById(id)).filter(Boolean);
@@ -14,8 +14,8 @@
     const html = '<section class="hero"><div class="wrap"><div class="hero-inner">' +
       '<div><span class="kicker">Sử Việt · TimeLine học Lịch sử THPT</span>' +
       '<h1>Học lịch sử bằng <em>dòng chảy</em> và <em>nhân quả</em></h1>' +
-      '<p class="hero-lead">Trục thời gian tương tác và mindmap nhân quả nằm trong một màn hình: chạm vào một mốc là thấy ngay nguyên nhân phía trước, kết quả phía sau, cùng diễn biến, địa điểm và ý nghĩa. Nội dung đầy đủ 3 quyển Lịch sử 10, 11, 12, chia đúng theo lớp học.</p>' +
-      '<div class="hero-actions"><a class="btn btn-primary" href="#/register">Tạo tài khoản</a><a class="btn" href="#/library">Xem thư viện bài học</a><a class="btn btn-ghost" href="#/flow">Dòng chảy lịch sử</a></div>' +
+      '<p class="hero-lead">Mỗi học sinh học đúng sách của lớp mình: bài học có tóm tắt ý chính, tranh tương tác cuối bài, EXP và huy hiệu; dòng thời gian đối chiếu Việt Nam với thế giới. Nội dung đầy đủ 3 quyển Lịch sử 10, 11, 12, chia đúng theo lớp học.</p>' +
+      '<div class="hero-actions"><a class="btn btn-primary" href="#/register">Tạo tài khoản</a><a class="btn" href="#/library">Xem thư viện bài học</a><a class="btn btn-ghost" href="#/timeline">Dòng thời gian</a></div>' +
       '<div class="hero-stats"><div class="hero-stat"><strong>3</strong><span>Quyển 10 · 11 · 12</span></div>' +
       '<div class="hero-stat"><strong>' + S.allLessons().length + '</strong><span>Bài học đầy đủ</span></div>' +
       '<div class="hero-stat"><strong>4</strong><span>Vai trò phân quyền</span></div>' +
@@ -27,7 +27,7 @@
       '<section class="section"><div class="wrap"><div class="section-head"><div>' +
       '<span class="kicker">Mốc nổi bật</span><h2 class="section-title">Sáu mốc neo của chương trình</h2>' +
       '<p class="section-desc">Mỗi mốc mở ra một chuỗi nhân quả riêng. Bấm để xem bài học đầy đủ.</p></div>' +
-      '<a class="btn btn-ghost" href="#/flow">Xem toàn bộ dòng chảy →</a></div>' +
+      '<a class="btn btn-ghost" href="#/timeline">Xem dòng thời gian →</a></div>' +
       '<div class="rail">' + rail + '</div></div></section>' +
 
       '<section class="section"><div class="wrap"><div class="grid grid-2" style="align-items:start">' +
