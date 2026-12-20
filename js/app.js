@@ -10,11 +10,28 @@
   };
 
   const NAV = {
-    guest: [['#/', 'Trang chủ'], ['#/library', 'Thư viện bài học'], ['#/flow', 'Dòng chảy & nhân quả'], ['#/more', 'Khác']],
-    student: [['#/overview', 'Tổng quan'], ['#/library', 'Thư viện lớp tôi'], ['#/flow', 'Dòng chảy & nhân quả'], ['#/quiz', 'Ôn tập'], ['#/tasks', 'Bài tập'], ['#/more', 'Khác']],
-    teacher: [['#/teacher', 'Tổng quan'], ['#/teacher/classes', 'Lớp học'], ['#/library', 'Thư viện 3 quyển'], ['#/teacher/flow/10', 'Dựng trục thời gian'], ['#/teacher/assignments', 'Giao & chấm bài'], ['#/more', 'Khác']],
-    admin: [['#/admin', 'Tổng quan'], ['#/admin/users', 'Tài khoản'], ['#/admin/classes', 'Lớp & mã lớp'], ['#/admin/content', 'Nội dung'], ['#/more', 'Khác'], ['#/admin/logs', 'Nhật ký']]
+    guest: [['#/', 'Trang chủ'], ['#/library', 'Thư viện bài học'], ['#/timeline', 'Dòng thời gian'], ['#/more', 'Khác']],
+    student: [['#/overview', 'Tổng quan'], ['#/library', 'Thư viện bài học'], ['#/timeline', 'Dòng thời gian'], ['#/topics', 'Thảo luận'], ['#/more', 'Khác'], ['#/tasks', 'Bài tập của tôi']],
+    teacher: [['#/teacher', 'Tổng quan'], ['#/teacher/classes', 'Lớp học'], ['#/library', 'Thư viện 3 khối'], ['#/timeline', 'Dòng thời gian'], ['#/teacher/assignments', 'Bài tập học sinh'], ['#/manage', 'Quản lý nội dung'], ['#/more', 'Khác']],
+    admin: [['#/admin', 'Tổng quan'], ['#/admin/users', 'Tài khoản'], ['#/admin/classes', 'Lớp & mã lớp'], ['#/admin/content', 'Nội dung'], ['#/teacher/assignments', 'Bài tập'], ['#/admin/logs', 'Nhật ký'], ['#/more', 'Khác']]
   };
+  /* Trang con được tô sáng ở mục menu nào */
+  const NAV_OF = { games: 'more', 'timeline-game': 'more', videos: 'more', materials: 'more', figures: 'more', paintings: 'library', 'teacher/class': 'teacher/classes', 'teacher/flow': 'teacher' };
+
+  /* Đường dẫn cũ chuyển sang mục Khác */
+  const ALIAS = { materials: '#/more/documents', figures: '#/more/figures' };
+
+  /* "Dòng thời gian" trên menu nay là Dòng lịch sử đối chiếu; đường dẫn cũ #/flow/... đổi sang #/timeline/<năm> */
+  function legacyRedirect(parts) {
+    if (parts[0] === 'flow') {
+      const l = parts[2] ? S.lessonById(parts[2]) : null;
+      const y = l && l.date ? S.parseYear(l.date) : null;
+      return '#/timeline' + (y != null ? '/' + y : '');
+    }
+    if (parts[0] === 'more' && parts[1] === 'timeline') return '#/timeline' + (parts[2] ? '/' + parts[2] : '');
+    if (parts[0] === 'story') return '#/more';
+    return null;
+  }
 
   function parseHash() {
     const raw = (location.hash || '#/').replace(/^#\/?/, '');
@@ -23,10 +40,11 @@
   }
 
   const GUARD = {
-    overview: ['student'], profile: ['student', 'teacher', 'admin'],
-    quiz: ['student'], tasks: ['student'],
-    games: ['student', 'teacher', 'admin'], materials: ['student', 'teacher', 'admin'], videos: ['student', 'teacher', 'admin'],
-    teacher: ['teacher'], 'teacher/classes': ['teacher'], 'teacher/flow': ['teacher'], 'teacher/assignments': ['teacher'],
+    overview: ['student'], profile: ['student', 'teacher', 'admin'], guide: ['student', 'teacher', 'admin'],
+    quiz: ['student'], tasks: ['student'], topics: ['student', 'teacher', 'admin'],
+    games: ['student', 'teacher', 'admin'], videos: ['student', 'teacher', 'admin'], 'timeline-game': ['student', 'teacher', 'admin'],
+    teacher: ['teacher'], 'teacher/classes': ['teacher'], 'teacher/class': ['teacher', 'admin'], 'teacher/flow': ['teacher'], 'teacher/assignments': ['teacher', 'admin'], 'teacher/mindmaps': ['teacher', 'admin'],
+    manage: ['teacher'],
     admin: ['admin'], 'admin/users': ['admin'], 'admin/classes': ['admin'], 'admin/content': ['admin'], 'admin/logs': ['admin']
   };
 
@@ -40,19 +58,28 @@
       case 'register': return { fn: v.register, params: rest, id: 'register' };
       case 'overview': return { fn: v.overview, params: rest, id: 'overview' };
       case 'profile': return { fn: v.profile, params: rest, id: 'profile' };
+      case 'guide': return { fn: v.guide, params: rest, id: 'guide' };
       case 'myclass': return { fn: v.profile, params: rest, id: 'profile' };
       case 'library': return { fn: v.library, params: rest, id: 'library' };
-      case 'flow': return { fn: v.flow, params: rest, id: 'flow' };
+      case 'timeline': return { fn: v.timeline, params: rest, id: 'timeline' };
       case 'quiz': return { fn: v.quiz, params: rest, id: 'quiz' };
       case 'tasks': return { fn: v.tasks, params: rest, id: 'tasks' };
-      case 'more': return { fn: v.more, params: rest, id: 'more' };
+      case 'more':
+        if (rest[0] === 'documents') return { fn: v.moreDocuments, params: rest.slice(1), id: 'more' };
+        if (rest[0] === 'figures') return { fn: v.moreFigures, params: rest.slice(1), id: 'more' };
+        return { fn: v.more, params: rest, id: 'more' };
+      case 'topics': return { fn: v.topics, params: rest, id: 'topics' };
+      case 'manage': return { fn: v.manage, params: rest, id: 'manage' };
       case 'games': return { fn: v.games, params: rest, id: 'games' };
-      case 'materials': return { fn: v.materials, params: rest, id: 'materials' };
+      case 'timeline-game': return { fn: v['timeline-game'], params: rest, id: 'timeline-game' };
+      case 'paintings': return { fn: v.paintings, params: rest, id: 'paintings' };
       case 'videos': return { fn: v.videos, params: rest, id: 'videos' };
       case 'teacher':
         if (rest[0] === 'classes') return { fn: v.teacherClasses, params: rest.slice(1), id: 'teacher/classes' };
+        if (rest[0] === 'class') return { fn: v.teacherClass, params: rest.slice(1), id: 'teacher/class' };
         if (rest[0] === 'flow') return { fn: v.teacherFlow, params: rest.slice(1), id: 'teacher/flow' };
         if (rest[0] === 'assignments') return { fn: v.teacherAssignments, params: rest.slice(1), id: 'teacher/assignments' };
+        if (rest[0] === 'mindmaps') return { fn: v.teacherAssignments, params: Object.assign(rest.slice(1), {tab:'mindmaps'}), id: 'teacher/assignments' };
         return { fn: v.teacherHome, params: rest, id: 'teacher' };
       case 'admin':
         if (rest[0] === 'users') return { fn: v.adminUsers, params: rest.slice(1), id: 'admin/users' };
@@ -69,37 +96,87 @@
   function header(user, routeId) {
     const nav = NAV[user ? user.role : 'guest'];
     const active = (href) => {
-      const h = href.replace(/^#\/?/, '').split('/')[0];
-      const cur = routeId.split('/')[0];
-      return h === cur || (h === '' && cur === 'home');
+      const hp = href.replace(/^#\/?/, '').split('/').slice(0, 2).join('/');
+      const rid = routeId === 'home' ? '' : (NAV_OF[routeId] || routeId);
+      return hp === rid;
     };
+    const displayName = (user ? (user.name || '') : '').trim();
+    const shortName = displayName ? displayName.split(/\s+/).slice(-2).join(' ') : 'Tài khoản';
+    const roleText = user ? (U.roleLabel[user.role] || user.role) : '';
+    const userMenu = user ? `
+      <div class="user-menu" id="user-menu">
+        <button class="user-chip" data-user-menu-toggle aria-haspopup="true" aria-expanded="false" title="Tài khoản">
+          <span class="avatar">${U.initials(displayName || 'U')}</span>
+          <span class="user-meta"><span class="u-name">${esc(shortName)}</span><span class="u-code">${esc(roleText)}</span></span>
+          <span class="user-caret">▾</span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Menu tài khoản">
+          <div class="user-menu-head">
+            <div class="user-menu-head-name">${esc(displayName)}</div>
+            <div class="user-menu-head-sub">${esc(roleText)}</div>
+          </div>
+          <button class="user-menu-item" data-nav="#/profile" role="menuitem"><span class="mi">👤</span><span>Hồ sơ cá nhân</span></button>
+          <button class="user-menu-item" data-nav="#/guide" role="menuitem"><span class="mi">?</span><span>Hướng dẫn sử dụng</span></button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-logout role="menuitem"><span class="mi">↪</span><span>Đăng xuất</span></button>
+        </div>
+      </div>` : '<a class="btn btn-sm" href="#/login">Đăng nhập</a><a class="btn btn-sm btn-primary" href="#/register">Đăng ký</a>';
     return '<header class="site-header"><div class="wrap header-inner">' +
-      '<button class="logo" data-home><span class="logo-mark">S</span><span class="logo-text"><strong>Lịch Sử</strong><small>Sử Việt · THPT</small></span></button>' +
+      '<button class="logo" data-logo-home aria-label="Sử Việt"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></button>' +
       '<nav class="nav-main">' + nav.map(([href, label]) => '<button data-nav="' + href + '" class="' + (active(href) ? 'active' : '') + '">' + label + '</button>').join('') + '</nav>' +
       '<div class="header-actions">' +
-      '<button class="icon-btn" data-theme-toggle title="Chế độ sáng/tối" aria-label="Chế độ sáng/tối">◐</button>' +
-      (user
-        ? '<button class="user-chip" data-nav="#/profile" title="Thông tin của tôi"><span class="avatar">' + U.initials(user.name) + '</span><span class="user-meta"><span class="u-name">' + esc(user.name.split(' ').slice(-2).join(' ')) + '</span><span class="u-code">ID ' + esc(user.code) + '</span></span></button>' +
-          '<button class="btn btn-sm" data-logout>Đăng xuất</button>'
-        : '<a class="btn btn-sm" href="#/login">Đăng nhập</a><a class="btn btn-sm btn-primary" href="#/register">Đăng ký</a>') +
+      '<button class="icon-btn" data-theme-toggle title="Chuyển nền sáng / tối" aria-label="Chuyển nền sáng / tối">' + (document.documentElement.getAttribute('data-theme') === 'dark' ? '☀' : '🌙') + '</button>' +
+      userMenu +
       '</div></div></header>';
   }
-
   function footer() {
     return '<footer class="site-footer"><div class="wrap footer-inner">' +
       '<div><strong style="color:var(--ink)">Sử Việt</strong> · TimeLine học Lịch sử THPT · ' + esc(S.state.settings.year) + '</div>' +
-      '<div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/flow">Dòng chảy &amp; nhân quả</button><button data-nav="#/login">Đăng nhập</button></div>' +
+      '<div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/timeline">Dòng thời gian</button><button data-nav="#/login">Đăng nhập</button></div>' +
       '</div></footer>';
   }
 
+  function setMenu(open) {
+    const wrap = document.getElementById('user-menu');
+    const tg = document.querySelector('[data-user-menu-toggle]');
+    if (!wrap || !tg) return;
+    wrap.classList.toggle('open', !!open);   /* CSS: .user-menu.open .user-menu-pop { display:block } */
+    tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  /* Màn hình báo lỗi thay cho trang trắng khi một view bị lỗi */
+  function showFatal(err) {
+    console.error(err);
+    const app = document.getElementById('app');
+    if (!app) return;
+    app.innerHTML = '<main class="app-main"><div class="wrap" style="padding:48px 16px;max-width:640px;margin:0 auto">' +
+      '<h2>Không tải được trang này</h2>' +
+      '<p style="color:var(--ink-soft,#555)">Đã có lỗi khi hiển thị. Bạn có thể quay về trang chủ hoặc đặt lại dữ liệu mẫu.</p>' +
+      '<pre style="white-space:pre-wrap;font-size:12px;opacity:.7">' + esc(String(err && err.message || err)) + '</pre>' +
+      '<p><a class="btn btn-primary" href="#/">Về trang chủ</a> ' +
+      '<button class="btn" id="fatal-reset">Đặt lại dữ liệu mẫu</button></p></div></main>';
+    const rb = document.getElementById('fatal-reset');
+    if (rb) rb.addEventListener('click', () => {
+      try { S.reset(); } catch (e) { try { localStorage.clear(); } catch (e2) {} }
+      location.hash = '#/'; location.reload();
+    });
+  }
+
   SV.render = function () {
+    try { renderInner(); } catch (err) { showFatal(err); }
+  };
+
+  function renderInner() {
     const parts = parseHash();
+    if (ALIAS[parts[0]]) { location.replace(ALIAS[parts[0]]); return; }
+    const legacy = legacyRedirect(parts);
+    if (legacy) { location.replace(legacy); return; }
     const user = S.currentUser();
     const route = resolve(parts);
 
     /* Kiểm soát quyền truy cập theo vai trò */
     const need = GUARD[route.id];
-    if (need && (!user || !need.includes(user.role))) {
+    if (need && !need.includes(user ? user.role : 'guest')) {
       const target = !user ? '#/login' : SV.homePath(user);
       if (location.hash !== target) {
         location.hash = target;
@@ -117,26 +194,42 @@
 
     /* Sự kiện khung */
     app.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => { location.hash = b.dataset.nav; }));
-    const homeBtn = app.querySelector('[data-home]');
-    if (homeBtn) homeBtn.addEventListener('click', () => { location.hash = user ? SV.homePath(user) : '#/'; });
-    const lo = app.querySelector('[data-logout]');
-    if (lo) lo.addEventListener('click', () => { S.logout(); U.toast('Đã đăng xuất.'); location.hash = '#/'; SV.render(); });
+    /* Logo luôn về trang chủ */
+    const homeBtn = app.querySelector('[data-logo-home]');
+    if (homeBtn) homeBtn.addEventListener('click', () => { location.hash = '#/'; });
+
+    /* Menu người dùng: bấm avatar/tên để mở-đóng; chọn mục thì đóng; bấm ra ngoài hoặc Esc để đóng */
+    const menuToggle = app.querySelector('[data-user-menu-toggle]');
+    const menuPop = app.querySelector('#user-menu-pop');
+    if (menuToggle && menuPop) {
+      menuToggle.addEventListener('click', () => setMenu(!document.getElementById('user-menu').classList.contains('open')));
+      menuPop.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => { setMenu(false); location.hash = b.dataset.nav; }));
+      const lo = menuPop.querySelector('[data-logout]');
+      if (lo) lo.addEventListener('click', () => { setMenu(false); S.logout(); U.toast('Đã đăng xuất.'); location.hash = '#/'; SV.render(); });
+    }
     const tt = app.querySelector('[data-theme-toggle]');
     if (tt) tt.addEventListener('click', () => {
       const cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', cur);
-      localStorage.setItem('suviet-theme', cur);
+      tt.textContent = cur === 'dark' ? '☀' : '🌙';
+      try { localStorage.setItem('suviet-theme', cur); } catch (e) { /* bỏ qua */ }
     });
 
     if (view.mount) view.mount(document.getElementById('view'));
     window.scrollTo({ top: 0, behavior: 'auto' });
-  };
+  }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const saved = localStorage.getItem('suviet-theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+  function boot() {
+    try {
+      const saved = localStorage.getItem('suviet-theme');
+      if (saved) document.documentElement.setAttribute('data-theme', saved);
+    } catch (e) { /* localStorage bị chặn: bỏ qua */ }
     if (!location.hash) location.hash = '#/';
     window.addEventListener('hashchange', SV.render);
+    document.addEventListener('click', (e) => { if (!e.target.closest || !e.target.closest('#user-menu')) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
     SV.render();
-  });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
