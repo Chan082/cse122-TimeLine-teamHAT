@@ -227,5 +227,5 @@
     return mindmap({ title: node.title, dateLabel: node.dateLabel, causes: causes, effects: effects });
   }
 
-  SV.ui = { esc, fmtDate, fmtDateTime, initials, roleLabel, toast, openModal, confirm, badge, card, pageHeader, empty, progressBar, mindmap, causalSvg, wrapText };
+  SV.UI = SV.ui = { esc, fmtDate, fmtDateTime, initials, roleLabel, toast, openModal, confirm, badge, card, pageHeader, empty, progressBar, mindmap, causalSvg, wrapText };
 })();
