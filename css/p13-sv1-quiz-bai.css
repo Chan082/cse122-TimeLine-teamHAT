@@ -1,9 +1,0 @@
-/* [SV1] quiz-bai — dòng 545–552 của style.css gốc */
-/* ---- Quiz từng bài ---- */
-.lq-item { border-bottom: 1px dashed var(--line-soft); padding: 12px 0; }
-.lq-item:last-child { border-bottom: 0; }
-.lq-q { font-size: 13px; color: var(--ink); margin: 0 0 8px; line-height: 1.55; }
-.lq-opt { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border-radius: 8px; cursor: pointer; font-size: 12.5px; color: var(--ink-2); }
-.lq-opt:hover { background: var(--paper-2); }
-.lq-opt input { margin-top: 3px; accent-color: var(--red); }
-
