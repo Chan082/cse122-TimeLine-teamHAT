@@ -74,4 +74,3 @@
 .quote { margin-top: 22px; padding: 18px 20px; border-left: 3px solid var(--red); background: var(--paper-2); border-radius: 0 12px 12px 0; font-family: var(--serif); font-size: 16px; font-style: italic; color: var(--ink); }
 .lock-box { margin-top: 26px; padding: 22px; border: 1px dashed var(--line); border-radius: 14px; background: var(--paper-2); text-align: center; }
 .lock-box p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-

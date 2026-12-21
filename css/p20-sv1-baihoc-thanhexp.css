@@ -28,4 +28,3 @@
 .fe-img { display: flex; gap: 12px; align-items: center; margin-bottom: 8px; }
 .fe-img img { flex: none; width: 90px; height: 90px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
 .doc-cover, .doc-img { object-fit: cover; }
-
