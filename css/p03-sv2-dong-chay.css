@@ -1,0 +1,34 @@
+/* [SV2] dong-chay — dòng 268–300 của style.css gốc */
+/* --------------------------- Flow (timeline) --------------------------- */
+.flow-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 18px; }
+.zoom-group { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--white); }
+.zoom-group button { border: 0; background: none; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); border-right: 1px solid var(--line); }
+.zoom-group button:last-child { border-right: 0; }
+.zoom-group button.active { background: var(--red-btn); color: #fff; }
+
+.tl { position: relative; overflow-x: auto; padding: 26px 0 8px; }
+.tl-inner { position: relative; display: flex; align-items: flex-start; gap: 0; min-width: min-content; padding-bottom: 10px; }
+.tl-axis { position: absolute; left: 0; right: 0; top: 54px; height: 2px; background: linear-gradient(90deg, var(--line), var(--red), var(--line)); }
+.tl-item { position: relative; flex: 0 0 auto; width: 168px; padding-top: 30px; text-align: left; background: none; border: 0; }
+.tl-item .dot { position: absolute; top: 48px; left: 14px; width: 14px; height: 14px; border-radius: 50%; background: var(--white); border: 2.5px solid var(--red); z-index: 2; }
+.tl-item .yr { position: absolute; top: 8px; left: 12px; font-family: var(--serif); font-size: 15px; color: var(--red); }
+.tl-item .lbl { display: block; margin-top: 22px; padding: 0 12px 0 12px; font-size: 12px; line-height: 1.45; color: var(--ink-3); font-weight: 600; }
+.tl-item:hover .lbl { color: var(--ink); }
+.tl-item.selected .dot { background: var(--red-btn); box-shadow: 0 0 0 5px rgba(143, 31, 36, .16); }
+.tl-item.selected .lbl { color: var(--red); }
+.tl-item .conn { position: absolute; top: 53px; left: 24px; height: 2px; background: var(--red-btn); opacity: .35; }
+.tl-item.custom .dot { border-color: var(--teal); }
+.tl-item.custom .yr { color: var(--teal); }
+
+.flow-grid { display: grid; gap: 18px; }
+@media (min-width: 1180px) { .flow-grid { grid-template-columns: 1.35fr .65fr; align-items: start; } }
+.causal-wrap { overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.causal-svg { display: block; width: 100%; height: auto; min-width: 720px; }
+.causal-node { cursor: pointer; }
+.causal-node:hover rect { stroke-width: 2.5; }
+.causal-node:focus { outline: none; }
+.causal-node:focus rect { stroke-width: 2.5; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 11.5px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+

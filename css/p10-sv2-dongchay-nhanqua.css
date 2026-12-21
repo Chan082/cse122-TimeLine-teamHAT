@@ -1,0 +1,37 @@
+/* [SV2] dongchay-nhanqua — dòng 490–525 của style.css gốc */
+/* ---- Dòng chảy: danh sách bài học bên cạnh ---- */
+.flow-layout { display: grid; gap: 18px; }
+@media (min-width: 1100px) {
+  .flow-layout { grid-template-columns: 296px minmax(0, 1fr); align-items: start; }
+  .flow-side { position: sticky; top: 92px; }
+  .flow-side .card { max-height: calc(100vh - 130px); overflow: auto; }
+}
+.flow-main { min-width: 0; }
+.side-chapter-title { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted-2); font-weight: 700; margin: 14px 0 6px; }
+.side-chapter:first-of-type .side-chapter-title { margin-top: 6px; }
+.side-chapter ul { list-style: none; margin: 0; padding: 0; }
+.side-lesson { display: flex; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 9px; padding: 6px 7px; cursor: pointer; font-family: inherit; align-items: flex-start; }
+.side-lesson:hover { background: var(--paper-2); }
+.side-lesson.active { background: var(--red-soft); }
+.side-lesson b { display: block; font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+.side-lesson small { display: block; font-size: 10.5px; color: var(--muted-2); }
+.side-lesson .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--line); margin-top: 6px; flex: 0 0 auto; }
+.side-lesson .dot.done { background: var(--teal); }
+.side-lesson.nodate b { color: var(--muted); }
+.side-lesson.active b { color: var(--red); }
+
+/* ---- Mindmap nhân quả ---- */
+.mm-toolbar { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.mm-box { overflow: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); padding: 10px; max-height: 620px; }
+.mm-scale { width: 100%; min-width: 320px; }
+.mindmap-svg { width: 100%; height: auto; display: block; }
+.mm-sign { pointer-events: none; }
+.causal-node { cursor: pointer; }
+.causal-node:hover rect { filter: brightness(.97); }
+.zoom-group { display: inline-flex; align-items: center; gap: 0; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; background: var(--white); }
+.zoom-group button { border: 0; background: none; padding: 5px 11px; font-family: inherit; font-size: 11.5px; font-weight: 600; color: var(--ink-3); cursor: pointer; }
+.zoom-group button + button { border-left: 1px solid var(--line-soft); }
+.zoom-group button:hover { background: var(--paper-2); color: var(--ink); }
+.zoom-group button.active, .zoom-group .zoom-value { color: var(--red); }
+.zoom-group .zoom-value { min-width: 54px; }
+
