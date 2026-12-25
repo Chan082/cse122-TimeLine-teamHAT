@@ -1,0 +1,66 @@
+SỬ VIỆT — TEAM HAT · THAM CHIẾU THIẾT KẾ
+=========================================
+
+Sản phẩm : Sử Việt — TimeLine học Lịch sử THPT (CSE122)
+Nhóm     : HAT — Đặng Phương Trang (SV1), Trần Thanh Huyền (SV2), Phan Lê Thục Anh (SV3)
+Cập nhật : 25/12/2026
+
+1) LINK THIẾT KẾ (FIGMA MAKE)
+-----------------------------
+Bản thiết kế / mô phỏng giao diện "Timeline" trên Figma Make (React + Vite + Tailwind CSS v4):
+
+FIGMA MAKE : https://www.figma.com/make/OOZAJi45FXO1lV6xPm0NPm/Timeline?p=f&t=XyLq8DEZ5EdIpdvb-0
+
+- Đây là bản thiết kế gốc của sản phẩm; mã nguồn Figma Make nằm ngay trong thư mục gốc
+  kho mã: src/ (App.tsx, StudentArea.tsx, TeacherArea.tsx, AdminArea.tsx, index.css),
+  .figma/, vite.config.ts, package.json ("figma-make-app").
+- Phần ?t=... trong URL là mã chia sẻ do Figma sinh ra; nếu nhóm đổi quyền chia sẻ hoặc
+  tạo lại link, cập nhật lại đúng URL ở dòng FIGMA MAKE phía trên (SV3 phụ trách).
+- Người xem cần quyền xem liên kết (Figma → Share → "Anyone with the link can view").
+
+2) BẢN CHẠY ĐỂ ĐỐI CHIẾU GIAO DIỆN
+-----------------------------------
+Website demo : https://chan082.github.io/cse122-TimeLine-teamHAT/#/
+Kho mã       : https://github.com/Chan082/cse122-TimeLine-teamHAT
+Màn hình bắt buộc : mở pages/*.html hoặc index.html (+ hash tương ứng)
+
+Lưu ý: theo docs/stack-adaptation.md, bản Figma Make (React) là "nguồn sự thật" về giao
+diện; bản nộp chính thức là SPA HTML/CSS/JS thuần dựng lại đúng giao diện đó bằng CSS
+trong css/p01..p23. Khi review PR, đối chiếu cả hai: thiết kế Figma Make và bản chạy.
+
+3) HỆ THỐNG THIẾT KẾ (DESIGN TOKENS)
+------------------------------------
+Màu (khai báo trong :root — css/p01, bổ sung tương phản ở css/p21):
+  --paper  #fbfaf6   nền giấy cũ
+  --ink    #18283d   chữ / nét chính (xanh mực)
+  --red    #8f1f24   nhấn son (nút chính, mốc quan trọng)
+  --teal   #1f5f5b   nhấn phụ (xanh cổ vịt)
+  --gold   #b8863b   huy hiệu, đường trang trí
+  Dark mode: [data-theme='dark'], điều khiển bằng nút chuyển chủ đề trên header.
+
+Chữ:
+  Tiêu đề : "Playfair Display" (serif cổ điển)
+  Nội dung: "Be Vietnam Pro" (sans-serif, hỗ trợ tiếng Việt)
+
+Bố cục & thành phần:
+  - Header cố định: logo, menu theo vai trò, nút đổi sáng/tối, chuông thông báo,
+    menu người dùng (Hồ sơ, Thông báo, Cài đặt, Hướng dẫn, Đăng xuất).
+  - Bỏ qua nội dung (skip-link) cho bàn phím; focus-visible rõ ràng.
+  - Thẻ bài học / thẻ số liệu / bảng danh sách / modal / toast / badge trạng thái.
+  - Trục thời gian ngang, sơ đồ nhân quả, mindmap kéo thả (SVG/DOM).
+  - Breakpoint: 480 / 720 / 900 / 980 / 1000 / 1100 / 1180 px.
+  - Tôn trọng prefers-reduced-motion.
+
+4) 9 TRẠNG THÁI GIAO DIỆN BẮT BUỘC (đối chiếu khi review PR)
+-------------------------------------------------------------
+  Đang tải · Rỗng · Thành công · Lỗi · Vô hiệu hóa · Đang chờ · Bị từ chối ·
+  Hoàn thành · Đã hủy / Lưu trữ
+Ví dụ kiểm tra: bài học khoá (vô hiệu hóa), bài tập chờ chấm (đang chờ),
+bài bị trả lại (bị từ chối), đăng nhập sai (lỗi), lọc không có kết quả (rỗng),
+lưu thành công có toast (thành công), lớp "đã dạy" (lưu trữ)…
+
+5) QUY ƯỚC ĐẶT TÊN VIDEO OBS (MỐC 4)
+-------------------------------------
+  SVx-NN-<ten-man-hinh>.mp4
+  Ví dụ: SV1-01-student-lesson.mp4, SV1-03-student-quiz.mp4,
+         SV2-04-teacher-causality-build.mp4, SV3-02-admin-user-management.mp4
