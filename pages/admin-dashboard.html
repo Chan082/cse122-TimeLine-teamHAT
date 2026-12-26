@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>admin-dashboard — TimeLine</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Bỏ qua, vào nội dung chính</a>
+  <div id="app"><header class="site-header"><div class="wrap header-inner"><button class="logo" data-logo-home="" aria-label="Sử Việt"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></button><nav class="nav-main"><button data-nav="#/admin" class="active">Tổng quan</button><button data-nav="#/admin/users" class="">Tài khoản</button><button data-nav="#/admin/classes" class="">Lớp &amp; mã lớp</button><button data-nav="#/admin/content" class="">Nội dung</button><button data-nav="#/teacher/assignments" class="">Bài tập</button><button data-nav="#/admin/logs" class="">Nhật ký</button><button data-nav="#/more" class="">Khác</button></nav><div class="header-actions"><button class="icon-btn" data-theme-toggle="" title="Chuyển nền sáng / tối" aria-label="Chuyển nền sáng / tối">🌙</button><button class="icon-btn bell" data-nav="#/notifications" title="Thông báo" aria-label="Thông báo, 6 chưa đọc">🔔<span class="bell-dot" aria-hidden="true">6</span></button>
+      <div class="user-menu" id="user-menu">
+        <button class="user-chip" data-user-menu-toggle="" aria-haspopup="true" aria-expanded="false" title="Tài khoản">
+          <span class="avatar">HA</span>
+          <span class="user-meta"><span class="u-name">Hoài An</span><span class="u-code">Quản trị viên</span></span>
+          <span class="user-caret">▾</span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Menu tài khoản">
+          <div class="user-menu-head">
+            <div class="user-menu-head-name">Trần Hoài An</div>
+            <div class="user-menu-head-sub">Quản trị viên</div>
+          </div>
+          <button class="user-menu-item" data-nav="#/profile" role="menuitem"><span class="mi">👤</span><span>Hồ sơ cá nhân</span></button>
+          <button class="user-menu-item" data-nav="#/notifications" role="menuitem"><span class="mi">🔔</span><span>Thông báo (6)</span></button><button class="user-menu-item" data-nav="#/settings" role="menuitem"><span class="mi">⚙</span><span>Cài đặt</span></button>
+          <button class="user-menu-item" data-nav="#/guide" role="menuitem"><span class="mi">?</span><span>Hướng dẫn sử dụng</span></button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-logout="" role="menuitem"><span class="mi">↪</span><span>Đăng xuất</span></button>
+        </div>
+      </div></div></div></header><main id="main" tabindex="-1" class="app-main"><div id="view"><div class="wrap"><div class="page-head"><div><span class="kicker">Quản trị hệ thống</span><h1>Tổng quan Sử Việt</h1><p>Toàn bộ tài khoản, lớp học, mã định danh và nội dung 3 quyển trong một bảng điều khiển.</p></div><div class="page-head-extra"><span class="badge badge-info">Mã AD: 900001</span></div></div><div class="grid grid-4 mb-24"><div class="stat"><span>Học sinh</span><strong>139</strong><small>có mã định danh HS</small></div><div class="stat"><span>Giáo viên</span><strong>2</strong><small>mã định danh GV</small></div><div class="stat"><span>Lớp học</span><strong>5</strong><small>10A2, 11A7, 12A1, 12A1 (2025-2026), 10A9</small></div><div class="stat"><span>Bài chờ chấm</span><strong>135</strong><small>toàn hệ thống</small></div></div><div class="split"><section class="card "><div class="row-between mb-16"><h3 class="card-title">Lớp &amp; mã lớp</h3><a class="btn btn-sm" href="#">Quản lý</a></div><div class="table-wrap"><table><thead><tr><th>Lớp</th><th>Khối</th><th>Mã lớp</th><th>GV phụ trách</th><th>Sĩ số</th></tr></thead><tbody><tr><td><b>10A2</b></td><td>10</td><td><span class="code-pill">10A2-SV26</span></td><td>Nguyễn Thu Hương · 710001</td><td>46</td></tr><tr><td><b>11A7</b></td><td>11</td><td><span class="code-pill">11A7-SV26</span></td><td>Nguyễn Thu Hương · 710001</td><td>46</td></tr><tr><td><b>12A1</b></td><td>12</td><td><span class="code-pill">12A1-SV26</span></td><td>Lê Quang Dũng · 710002</td><td>45</td></tr><tr><td><b>12A1 (2025-2026)</b></td><td>12</td><td><span class="code-pill">12A1-K1</span></td><td>Lê Quang Dũng · 710002</td><td>1</td></tr><tr><td><b>10A9</b></td><td>10</td><td><span class="code-pill">10A9-SV26</span></td><td>Chưa phân công</td><td>0</td></tr></tbody></table></div></section><section class="card "><div class="row-between mb-16"><h3 class="card-title">Nhật ký hoạt động</h3><a class="btn btn-sm" href="#">Tất cả</a></div><div class="agenda"><div class="agenda-row"><time>01:36</time><div><strong>900001 · Đăng nhập</strong><p>Trần Hoài An</p></div></div><div class="agenda-row"><time>23:36</time><div><strong>Hệ thống · Lỗi lưu trữ cục bộ</strong><p>Không ghi được dữ liệu ảnh (vượt dung lượng)</p></div></div><div class="agenda-row"><time>00:36</time><div><strong>610005 · Đăng nhập sai mật khẩu</strong><p>Bùi Thanh Trúc</p></div></div><div class="agenda-row"><time>22:36</time><div><strong>610005 · Đăng nhập sai mật khẩu</strong><p>Bùi Thanh Trúc</p></div></div><div class="agenda-row"><time>21:36</time><div><strong>610005 · Đăng nhập sai mật khẩu</strong><p>Bùi Thanh Trúc</p></div></div><div class="agenda-row"><time>20:36</time><div><strong>610005 · Đăng nhập sai mật khẩu</strong><p>Bùi Thanh Trúc</p></div></div><div class="agenda-row"><time>08:30</time><div><strong>710002 · Tạo bài tập</strong><p>So sánh chiến lược "Chiến tranh cục bộ" và "Việt Nam hóa chiến tranh"</p></div></div><div class="agenda-row"><time>09:00</time><div><strong>710001 · Tạo topic thảo luận</strong><p>Chuẩn bị bài: Sự ra đời của Đảng Cộng sản Việt Nam (3/2/1930)</p></div></div></div></section></div><div class="grid grid-3 mt-24"><section class="card "><p class="kicker">Quản lý</p><h3 class="card-title">Tài khoản</h3><p class="small muted mt-8">Tra cứu theo mã định danh, khoá/mở khoá, đặt lại mật khẩu, gán lớp.</p><a class="btn btn-sm mt-16" href="#">Mở quản lý tài khoản</a></section><section class="card "><p class="kicker">Nội dung</p><h3 class="card-title">Cấu hình 3 quyển</h3><p class="small muted mt-8">59 bài học, 52 mốc thời gian, 3 ngân hàng quiz.</p><a class="btn btn-sm mt-16" href="#">Mở cấu hình nội dung</a></section><section class="card "><p class="kicker">Hệ thống</p><h3 class="card-title">Thiết lập</h3><p class="small muted mt-8">Tên trường, năm học, mã kích hoạt giáo viên, đặt lại dữ liệu mẫu.</p><a class="btn btn-sm mt-16" href="#">Mở thiết lập</a></section></div></div></div></main><footer class="site-footer"><div class="wrap footer-inner"><div><strong style="color:var(--ink)">Sử Việt</strong> · TimeLine học Lịch sử THPT · 2026 - 2027</div><div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/timeline">Dòng thời gian</button><button data-nav="#/login">Đăng nhập</button></div></div></footer></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+
+
+
+</body>
+</html>
