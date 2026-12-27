@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>teacher-dashboard — TimeLine</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Bỏ qua, vào nội dung chính</a>
+  <div id="app"><header class="site-header"><div class="wrap header-inner"><button class="logo" data-logo-home="" aria-label="Sử Việt"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></button><nav class="nav-main"><button data-nav="#/teacher" class="active">Tổng quan</button><button data-nav="#/teacher/classes" class="">Lớp học</button><button data-nav="#/library" class="">Thư viện 3 khối</button><button data-nav="#/timeline" class="">Dòng thời gian</button><button data-nav="#/teacher/assignments" class="">Bài tập học sinh</button><button data-nav="#/manage" class="">Quản lý nội dung</button><button data-nav="#/more" class="">Khác</button></nav><div class="header-actions"><button class="icon-btn" data-theme-toggle="" title="Chuyển nền sáng / tối" aria-label="Chuyển nền sáng / tối"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button class="icon-btn bell" data-nav="#/notifications" title="Thông báo" aria-label="Thông báo, 6 chưa đọc"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bell-dot" aria-hidden="true">6</span></button>
+      <div class="user-menu" id="user-menu">
+        <button class="user-chip" data-user-menu-toggle="" aria-haspopup="true" aria-expanded="false" title="Tài khoản">
+          <span class="avatar">QD</span>
+          <span class="user-meta"><span class="u-name">Quang Dũng</span><span class="u-code">Giáo viên</span></span>
+          <span class="user-caret"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Menu tài khoản">
+          <div class="user-menu-head">
+            <div class="user-menu-head-name">Lê Quang Dũng</div>
+            <div class="user-menu-head-sub">Giáo viên</div>
+          </div>
+          <button class="user-menu-item" data-nav="#/profile" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path> <circle cx="12" cy="7" r="4"></circle></svg></span><span>Hồ sơ cá nhân</span></button>
+          <button class="user-menu-item" data-nav="#/notifications" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span>Thông báo (6)</span></button><button class="user-menu-item" data-nav="#/teacher/access" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect> <path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></span><span>Yêu cầu xem bài</span></button><button class="user-menu-item" data-nav="#/settings" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path> <circle cx="12" cy="12" r="3"></circle></svg></span><span>Cài đặt</span></button>
+          <button class="user-menu-item" data-nav="#/guide" role="menuitem"><span class="mi">?</span><span>Hướng dẫn sử dụng</span></button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-logout="" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path> <polyline points="16 17 21 12 16 7"></polyline> <line x1="21" x2="9" y1="12" y2="12"></line></svg></span><span>Đăng xuất</span></button>
+        </div>
+      </div></div></div></header><main id="main" tabindex="-1" class="app-main"><div id="view"><div class="wrap"><div class="page-head"><div><span class="kicker">Khu vực giáo viên</span><h1>Xin chào Lê Quang Dũng</h1><p>Bạn phụ trách 2 lớp · mã định danh 710002 · được xem và dựng nội dung cả 3 quyển Lịch sử 10, 11, 12.</p></div><div class="page-head-extra"><a class="btn btn-primary" href="#">Lớp học</a><a class="btn btn-ghost" href="#">Quản lý nội dung</a></div></div><div class="grid grid-4 mb-24"><div class="stat"><span>Lớp phụ trách</span><strong>2</strong><small>12A1, 12A1 (2025-2026)</small></div><div class="stat"><span>Học sinh</span><strong>46</strong><small>trong các lớp của bạn</small></div><div class="stat"><span>Bài chờ chấm</span><strong>46</strong><small>cần phản hồi</small></div><div class="stat"><span>Quiz TB</span><strong>5.0</strong><small>thang điểm 10</small></div></div><section class="card "><div class="row-between mb-16"><h3 class="card-title">Lớp học của tôi</h3><a class="btn btn-sm" href="#">Quản lý lớp</a></div><div class="table-wrap"><table><thead><tr><th>Lớp</th><th>Mã lớp</th><th>Học sinh</th><th>Bài giao</th><th>Bài đã nộp</th><th></th></tr></thead><tbody><tr><td><b>12A1</b><div class="small muted">Khối 12</div></td><td><span class="code-pill">12A1-SV26</span></td><td>45</td><td>6</td><td>161</td><td><button class="btn btn-sm" data-copy="12A1-SV26">Chép mã</button></td></tr><tr><td><b>12A1 (2025-2026)</b><div class="small muted">Khối 12</div></td><td><span class="code-pill">12A1-K1</span></td><td>1</td><td>0</td><td>0</td><td><button class="btn btn-sm" data-copy="12A1-K1">Chép mã</button></td></tr></tbody></table></div></section><div class="split mt-24"><section class="card "><h3 class="card-title">Cần chấm bài</h3><div class="agenda"><div class="agenda-row"><time>17/12/2026</time><div><strong>Trịnh Ngọc Châu · 610190</strong><p>Trình bày quá trình thành lập và phát triển của ASEAN</p></div></div><div class="agenda-row"><time>16/12/2026</time><div><strong>Trần Bảo Phúc · 610194</strong><p>Trình bày quá trình thành lập và phát triển của ASEAN</p></div></div><div class="agenda-row"><time>20/12/2026</time><div><strong>Đặng Văn Long · 610195</strong><p>Trình bày quá trình thành lập và phát triển của ASEAN</p></div></div><div class="agenda-row"><time>14/12/2026</time><div><strong>Đỗ Hải Tài · 610197</strong><p>Trình bày quá trình thành lập và phát triển của ASEAN</p></div></div><div class="agenda-row"><time>17/12/2026</time><div><strong>Đặng Thị Nhi · 610200</strong><p>Trình bày quá trình thành lập và phát triển của ASEAN</p></div></div></div><a class="btn btn-sm mt-16" href="#">Chấm ngay <svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M5 12h14"></path> <path d="m12 5 7 7-7 7"></path></svg></a></section><section class="card "><h3 class="card-title">Thư viện &amp; dựng nội dung</h3><p class="small muted mt-8">Giáo viên xem được cả 3 quyển, không giới hạn theo lớp. Học sinh chỉ thấy quyển của khối lớp mình.</p><div class="agenda mt-16"><div class="agenda-row"><time>Lớp 10</time><div><strong>Lịch sử 10</strong><p>19 bài · 13 mốc thời gian</p></div></div><div class="agenda-row"><time>Lớp 11</time><div><strong>Lịch sử 11</strong><p>22 bài · 21 mốc thời gian</p></div></div><div class="agenda-row"><time>Lớp 12</time><div><strong>Lịch sử 12</strong><p>18 bài · 18 mốc thời gian</p></div></div></div><div class="u-054b17 row-between mt-16"><a class="btn btn-sm" href="#">Mở thư viện</a><a class="btn btn-sm" href="#">Quản lý nội dung</a><a class="btn btn-sm" href="#">Dòng thời gian</a></div></section></div></div></div></main><footer class="site-footer"><div class="wrap footer-inner"><div><strong class="u-f7d924">Sử Việt</strong> · TimeLine học Lịch sử THPT · 2026 - 2027</div><div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/timeline">Dòng thời gian</button><button data-nav="#/login">Đăng nhập</button></div></div></footer></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+
+
+
+
+
+</body></html>
