@@ -1,0 +1,39 @@
+/* [SV3] tuongphan-nentoi — dòng 1051–1059 của style.css gốc */
+/* ---- Sửa màu cứng gây khó đọc ở nền tối ---- */
+.learned-ic { color: var(--ok); }
+.perm-table .yes { color: var(--ok); }
+.exp-pill b { color: var(--gold-ink); }
+
+/* contrast fixes */
+.fig-no, .tl-card em, .period-go, .fig-card em, .fig-years, .fig-list em { color: var(--gold-ink); }
+.fig-no, .period-go, em.fig-years { color: var(--gold-ink) !important; }
+
+/* ==========================================================================
+   Tương phản nền ↔ chữ (đo bằng trình duyệt thật, đủ 4 vai trò, cả hai nền)
+   Quy tắc: nền sáng → chữ tối, nền tối → chữ sáng; mọi cặp màu ≥ 4.5:1 (chữ lớn ≥ 3:1).
+   ========================================================================== */
+
+/* 1) Nền cứng #fff / #f7f5ef làm chữ sáng của nền tối biến mất → dùng biến màu để tự đảo theo giao diện */
+a.book-card { background: linear-gradient(180deg, var(--white), var(--paper-2)); }
+[data-theme='dark'] .error-line { background: var(--red-soft); color: var(--red); }
+[data-theme='dark'] .option.ok { background: var(--ok-soft); border-color: var(--ok); }
+[data-theme='dark'] .option.no { background: var(--red-soft); }
+[data-theme='dark'] .mm-shell { background: linear-gradient(180deg, var(--paper-2), var(--paper)); }
+[data-theme='dark'] .mm-toolbar, [data-theme='dark'] .mm-hint { background: var(--white); }
+[data-theme='dark'] .mm-shell:fullscreen, [data-theme='dark'] .mm-fullscreen-fallback { background: var(--paper); }
+[data-theme='dark'] .mm-canvas-pro { background-image: radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .10) 1px, transparent 0); }
+[data-theme='dark'] .figure-avatar { background: var(--paper-3); }
+
+/* 2) Logo trên trang đăng nhập có nền kem cố định → chữ phải là đỏ đậm cố định (var(--red) ở nền tối là màu sáng) */
+.auth-brand .logo-mark { color: #8f1f24; }
+
+/* 3) Trạng thái "khóa / chưa đạt": bỏ opacity trên cả khối (làm chữ nhạt dưới 4.5:1),
+      chuyển sang viền nét đứt + màu chữ phụ; chỉ làm mờ biểu tượng */
+.locked, .lesson-link.locked { opacity: 1; }
+.lesson-link.locked, .tab.locked { color: var(--muted); border-style: dashed; cursor: not-allowed; }
+.lesson-link.locked .n, .lesson-link.locked span { color: var(--muted); }
+.more-card[data-locked] { opacity: 1; border-style: dashed; }
+.ach { opacity: 1; }
+.ach b { color: var(--ink); }
+.ach small { color: var(--muted); }
+.ach:not(.on) .ach-ic { opacity: .5; filter: grayscale(1); }
