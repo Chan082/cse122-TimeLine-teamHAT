@@ -1,0 +1,9 @@
+/* [SV3] timeline-mini — dòng 330–337 của style.css gốc */
+/* ------------------------------- Timeline mini -------------------------- */
+.agenda { display: grid; gap: 0; }
+.agenda-row { display: grid; grid-template-columns: 78px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid var(--line-soft); }
+.agenda-row:first-child { border-top: 0; }
+.agenda-row time { font-family: var(--serif); font-size: 15px; color: var(--red); }
+.agenda-row strong { display: block; font-size: 13.5px; color: var(--ink); }
+.agenda-row p { font-size: 12px; color: var(--muted); margin-top: 3px; }
+
