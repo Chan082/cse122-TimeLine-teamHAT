@@ -1,0 +1,13 @@
+/* [SV2] flashcard-vongquay — dòng 553–564 của style.css gốc */
+/* ---- Flashcard ---- */
+.fc-wrap { display: flex; justify-content: center; }
+.fc-card { width: 100%; min-height: 190px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); cursor: pointer; padding: 22px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; font-family: inherit; transition: background .2s, border-color .2s; }
+.fc-card:hover { border-color: var(--red); }
+.fc-card.flipped { background: var(--teal-soft); border-color: var(--teal); }
+.fc-face { font-family: var(--serif); font-size: 21px; color: var(--ink); text-align: center; line-height: 1.45; }
+.fc-card small { font-size: 11px; color: var(--muted); }
+
+/* ---- Vòng quay may mắn ---- */
+.wheel-wrap { display: flex; justify-content: center; }
+.wheel-svg { width: 260px; height: 260px; max-width: 100%; }
+
