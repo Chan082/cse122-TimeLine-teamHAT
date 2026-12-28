@@ -29,7 +29,7 @@
   function openModal(title, bodyHtml, onMount) {
     const wrap = document.getElementById('modal-root');
     wrap.innerHTML = '<div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">' +
-      '<div class="modal-head"><h3>' + esc(title) + '</h3><button class="icon-btn" data-close aria-label="Đóng">×</button></div>' +
+      '<div class="modal-head"><h3>' + esc(title) + ('</h3><button class="icon-btn" data-close aria-label="Đóng">'+SV.icon('x')+'</button></div>') +
       '<div class="modal-body">' + bodyHtml + '</div></div></div>';
     wrap.classList.add('open');
     const close = () => { wrap.classList.remove('open'); wrap.innerHTML = ''; };
@@ -78,7 +78,7 @@
   const errorState = (msg, retry) =>
     '<div class="error-state" role="alert"><p class="error-title">Không tải được dữ liệu</p><p>' + esc(msg || 'Đã có lỗi xảy ra. Vui lòng thử lại.') + '</p>' +
     (retry === false ? '' : '<div class="error-action"><button class="btn btn-primary" data-retry>Thử lại</button></div>') + '</div>';
-  const successBanner = (msg) => '<div class="success-banner" role="status"><span aria-hidden="true">✓</span><span>' + esc(msg) + '</span></div>';
+  const successBanner = (msg) => ('<div class="success-banner" role="status"><span aria-hidden="true">'+SV.icon('check')+'</span><span>') + esc(msg) + '</span></div>';
 
   const empty = (title, desc, action) =>
     '<div class="empty"><p class="empty-title">' + esc(title) + '</p>' + (desc ? '<p>' + esc(desc) + '</p>' : '') +
@@ -183,7 +183,7 @@
       const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
       return '<path class="mm-edge" d="' + d + '" fill="none" stroke="' + color + '" stroke-width="1.8" marker-end="url(#' + mk + ')" opacity=".72"/>' +
         '<g class="mm-sign"><circle cx="' + mx + '" cy="' + my + '" r="11" fill="#fbfaf6" stroke="' + color + '" stroke-width="1.2"/>' +
-        '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + color + '">⇒</text></g>';
+        '<text x="' + mx + '" y="' + (my + 4) + '" text-anchor="middle" font-size="12" font-weight="700" fill="' + color + '">-></text></g>';
     };
 
     const node = (item, tone) => {
