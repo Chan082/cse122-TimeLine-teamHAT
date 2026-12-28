@@ -1,0 +1,14 @@
+.account-danger{margin-top:24px;margin-bottom:32px;text-align:right}
+.cq{margin-top:10px;text-align:left}
+.cq summary{cursor:pointer;font-weight:600;min-height:32px}
+.cq ul{list-style:none;padding:0;margin:4px 0}
+.cq li,.cq-now{border:1px solid currentColor;border-radius:8px;padding:8px;margin:4px 0}
+.cq li span{display:block;font-size:12px;opacity:.8}
+.cq-label{font-size:12px;margin:8px 0 0}
+.cq-arrow{text-align:center;margin:4px 0;font-size:13px}
+.cq-now{border-width:2px;font-weight:700;text-align:center}
+.cq-none{font-size:12px;opacity:.7}
+.periods{margin-bottom:24px}
+.periods-scroll{overflow-x:auto}
+.data-card{margin-bottom:24px}
+.data-scroll{max-height:360px;overflow:auto}
