@@ -1,2 +1,77 @@
+<<<<<<< Updated upstream
 <!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>TimeLine</title><link rel="stylesheet" href="css/style.css"></head><body><main class="app-main"><div class="wrap"><h1>TimeLine — danh sách màn hình</h1><ul><li><a href="pages/visitor-preview.html">visitor-preview</a></li><li><a href="pages/register.html">register</a></li><li><a href="pages/student-dashboard.html">student-dashboard</a></li><li><a href="pages/student-timeline.html">student-timeline</a></li><li><a href="pages/student-causality.html">student-causality</a></li><li><a href="pages/student-quiz.html">student-quiz</a></li><li><a href="pages/student-submission.html">student-submission</a></li><li><a href="pages/teacher-dashboard.html">teacher-dashboard</a></li><li><a href="pages/teacher-event-manage.html">teacher-event-manage</a></li><li><a href="pages/teacher-timeline-build.html">teacher-timeline-build</a></li><li><a href="pages/teacher-causality-build.html">teacher-causality-build</a></li><li><a href="pages/teacher-assignment.html">teacher-assignment</a></li><li><a href="pages/admin-dashboard.html">admin-dashboard</a></li><li><a href="pages/admin-user-management.html">admin-user-management</a></li><li><a href="pages/admin-config.html">admin-config</a></li></ul></div></main></body></html>
+=======
+<!doctype html>
+>>>>>>> Stashed changes
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<<<<<<< Updated upstream
+  <title>TimeLine — danh sách màn hình</title>
+=======
+  <title>Sử Việt — TimeLine học Lịch sử THPT</title>
+  <meta name="description" content="Sử Việt — web học Lịch sử THPT với trục thời gian tương tác và sơ đồ nhân quả hợp nhất, thư viện đầy đủ 3 quyển Lịch sử 10, 11, 12, phân quyền 4 vai trò và lớp học theo mã lớp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,600&display=swap">
+>>>>>>> Stashed changes
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Bỏ qua, vào nội dung chính</a>
+<<<<<<< Updated upstream
+  <header class="site-header"><div class="wrap header-inner"><a class="logo" href="index.html" aria-label="Sử Việt — trang chủ"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></a><nav class="nav-main" aria-label="Danh sách màn hình"><a href="#vai-tro-1">Khách và Học sinh</a><a href="#vai-tro-2">Giáo viên</a><a href="#vai-tro-3">Quản trị viên</a></nav></div></header>
+  <main id="main" tabindex="-1" class="app-main"><div class="wrap"><h1>TimeLine — danh sách màn hình</h1><p>Khung giao diện HTML/CSS theo vai trò. Mở từng màn hình bên dưới.</p><section id="vai-tro-1" class="card" style="margin:16px 0;padding:16px"><h2>Khách và Học sinh (SV1)</h2><ul><li><a href="pages/visitor-preview.html">visitor-preview</a></li><li><a href="pages/register.html">register</a></li><li><a href="pages/student-dashboard.html">student-dashboard</a></li><li><a href="pages/student-timeline.html">student-timeline</a></li><li><a href="pages/student-causality.html">student-causality</a></li><li><a href="pages/student-quiz.html">student-quiz</a></li><li><a href="pages/student-submission.html">student-submission</a></li></ul></section><section id="vai-tro-2" class="card" style="margin:16px 0;padding:16px"><h2>Giáo viên (SV2)</h2><ul><li><a href="pages/teacher-dashboard.html">teacher-dashboard</a></li><li><a href="pages/teacher-event-manage.html">teacher-event-manage</a></li><li><a href="pages/teacher-timeline-build.html">teacher-timeline-build</a></li><li><a href="pages/teacher-causality-build.html">teacher-causality-build</a></li><li><a href="pages/teacher-assignment.html">teacher-assignment</a></li></ul></section><section id="vai-tro-3" class="card" style="margin:16px 0;padding:16px"><h2>Quản trị viên (SV3)</h2><ul><li><a href="pages/admin-dashboard.html">admin-dashboard</a></li><li><a href="pages/admin-user-management.html">admin-user-management</a></li><li><a href="pages/admin-config.html">admin-config</a></li></ul></section></div></main>
+  <footer class="site-footer"><div class="wrap footer-inner">Sử Việt · TimeLine học Lịch sử THPT · CSE122</div></footer>
+=======
+  <div id="app"></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+    <script src="js/data/data10.js"></script>   <!-- SV1 -->
+    <script src="js/data/data11.js"></script>   <!-- SV2 -->
+    <script src="js/data/data12.js"></script>   <!-- SV1 -->
+    <script src="js/data/data.more.js"></script>   <!-- SV3 -->
+    <script src="js/data/data.extra.js"></script>   <!-- SV3 -->
+    <script src="js/core/perm.js"></script>   <!-- SV2 -->
+    <script src="js/config.js"></script>   <!-- SV3 -->
+    <script src="js/config.supabase.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/api.supabase.js"></script>   <!-- SV3 -->
+    <script src="js/modules/core/store.core.js"></script>   <!-- SV3 -->
+    <script src="js/modules/student/store.student.js"></script>   <!-- SV1 -->
+    <script src="js/modules/teacher/store.teacher.js"></script>   <!-- SV2 -->
+    <script src="js/modules/content/store.content.js"></script>   <!-- SV3 -->
+    <script src="js/modules/core/store.api.js"></script>   <!-- SV3 -->
+    <script src="js/modules/system/system.core.js"></script>   <!-- SV3 -->
+    <script src="js/modules/student/gamify.js"></script>   <!-- SV1 -->
+    <script src="js/core/ui.js"></script>   <!-- SV1 -->
+    <script src="js/core/art.js"></script>   <!-- SV2 -->
+    <script src="js/core/quizgen.js"></script>   <!-- SV1 -->
+    <script src="js/modules/student/views.shared.js"></script>   <!-- SV1 -->
+    <script src="js/modules/content/views.guide.js"></script>   <!-- SV3 -->
+    <script src="js/modules/teacher/views.lesson-editor.js"></script>   <!-- SV2 -->
+    <script src="js/modules/student/views.paintings.js"></script>   <!-- SV1 -->
+    <script src="js/modules/teacher/views.painting-editor.js"></script>   <!-- SV2 -->
+    <script src="js/modules/teacher/views.timelinegame.js"></script>   <!-- SV2 -->
+    <script src="js/modules/teacher/views.extra.js"></script>   <!-- SV2 -->
+    <script src="js/modules/content/views.more.js"></script>   <!-- SV3 -->
+    <script src="js/modules/teacher/views.topics.js"></script>   <!-- SV2 -->
+    <script src="js/modules/teacher/views.manage.js"></script>   <!-- SV2 -->
+    <script src="js/modules/auth/views.public.js"></script>   <!-- SV1 -->
+    <script src="js/modules/teacher/views.teacher.js"></script>   <!-- SV2 -->
+    <script src="js/modules/teacher/grants.js"></script>   <!-- SV2 -->
+    <script src="js/modules/teacher/contrib.js"></script>   <!-- SV2 -->
+    <script src="js/modules/admin/views.admin.js"></script>   <!-- SV3 -->
+    <script src="js/modules/system/views.system.js"></script>   <!-- SV3 -->
+    <script src="js/modules/auth/account.js"></script>
+    <script src="js/modules/content/causal.js"></script>
+    <script src="js/modules/admin/periods.js"></script>
+  <script src="js/modules/admin/events-quiz.js"></script>
+  <script src="js/modules/core/inline.js"></script>
+  <script src="js/modules/core/icons.js"></script>
+  <script src="js/main.js"></script>   <!-- SV2 -->
+>>>>>>> Stashed changes
+</body>
+</html>
