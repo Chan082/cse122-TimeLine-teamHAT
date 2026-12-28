@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>student-dashboard — TimeLine</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Bỏ qua, vào nội dung chính</a>
+  <div id="app"><header class="site-header"><div class="wrap header-inner"><button class="logo" data-logo-home="" aria-label="Sử Việt"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></button><nav class="nav-main"><button data-nav="#/overview" class="active">Tổng quan</button><button data-nav="#/library" class="">Thư viện bài học</button><button data-nav="#/timeline" class="">Dòng thời gian</button><button data-nav="#/topics" class="">Thảo luận</button><button data-nav="#/more" class="">Khác</button><button data-nav="#/tasks" class="">Bài tập của tôi</button></nav><div class="header-actions"><button class="icon-btn" data-theme-toggle="" title="Chuyển nền sáng / tối" aria-label="Chuyển nền sáng / tối">🌙</button><button class="icon-btn bell" data-nav="#/notifications" title="Thông báo" aria-label="Thông báo, 6 chưa đọc">🔔<span class="bell-dot" aria-hidden="true">6</span></button>
+      <div class="user-menu" id="user-menu">
+        <button class="user-chip" data-user-menu-toggle="" aria-haspopup="true" aria-expanded="false" title="Tài khoản">
+          <span class="avatar">MA</span>
+          <span class="user-meta"><span class="u-name">Minh Anh</span><span class="u-code">Học sinh</span></span>
+          <span class="user-caret">▾</span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Menu tài khoản">
+          <div class="user-menu-head">
+            <div class="user-menu-head-name">Nguyễn Minh Anh</div>
+            <div class="user-menu-head-sub">Học sinh</div>
+          </div>
+          <button class="user-menu-item" data-nav="#/profile" role="menuitem"><span class="mi">👤</span><span>Hồ sơ cá nhân</span></button>
+          <button class="user-menu-item" data-nav="#/notifications" role="menuitem"><span class="mi">🔔</span><span>Thông báo (6)</span></button><button class="user-menu-item" data-nav="#/settings" role="menuitem"><span class="mi">⚙</span><span>Cài đặt</span></button>
+          <button class="user-menu-item" data-nav="#/guide" role="menuitem"><span class="mi">?</span><span>Hướng dẫn sử dụng</span></button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-logout="" role="menuitem"><span class="mi">↪</span><span>Đăng xuất</span></button>
+        </div>
+      </div></div></div></header><main id="main" tabindex="-1" class="app-main"><div id="view"><div class="wrap"><div class="page-head"><div><span class="kicker">Tổng quan</span><h1>Xin chào Minh Anh</h1><p>Lớp 12A1 · ID 610001 · sách Lịch sử 12 của lớp bạn.</p></div><div class="page-head-extra"><a class="btn btn-ghost" href="#">Hồ sơ &amp; huy hiệu</a></div></div><div class="grid grid-4 mb-24"><div class="stat"><span>Tiến độ học</span><strong>39%</strong><small>7/18 bài đã học</small></div><div class="stat"><span>EXP · Cấp 2</span><strong>395</strong><small>195/200 EXP lên cấp 3</small><div class="pbar"><i style="width:98%"></i></div></div><div class="stat"><span>Bài cần nộp</span><strong>3</strong><small><b style="color:var(--red)">1 bài quá hạn</b></small></div><div class="stat"><span>Huy hiệu</span><strong>4/11</strong><small>quiz toàn quyển: 7/10</small></div></div><div class="split"><section class="card "><div class="row-between mb-16"><h3 class="card-title">Bài đang học</h3><span class="badge badge-neutral">Lịch sử 12</span></div><div class="now-card"><span class="kicker">Tiếp theo</span><h4>Tiến trình kháng chiến chống Pháp (1947 - 1954)</h4><p class="small muted">Chương 3 · Việt Nam từ năm 1945 đến năm 1954 · Việt Bắc, biên giới Việt - Trung, đồng bằng Bắc Bộ, Tây Bắc</p><a class="btn btn-primary btn-sm mt-16" href="#">Vào bài học →</a></div><p class="small muted mt-16">Bài học gần nhất: <b>Xây dựng chính quyền cách mạng và kháng chiến bùng nổ (1945 - 1946)</b></p><div class="divider"></div><div class="row-between mb-8"><p class="kicker" style="margin:0">Tiến độ từng chương</p><span class="small muted">39%</span></div><div class="ov-chapter"><div class="row-between"><span>Chương 1 · Thế giới trong và sau Chiến tranh lạnh</span><span class="small muted">3/3</span></div><div class="pbar"><i style="width:100%"></i></div></div><div class="ov-chapter"><div class="row-between"><span>Chương 2 · ASEAN và Đông Nam Á sau Chiến tranh thế giới thứ hai</span><span class="small muted">3/3</span></div><div class="pbar"><i style="width:100%"></i></div></div><div class="ov-chapter"><div class="row-between"><span>Chương 3 · Việt Nam từ năm 1945 đến năm 1954</span><span class="small muted">1/3</span></div><div class="pbar"><i style="width:33%"></i></div></div><div class="ov-chapter"><div class="row-between"><span>Chương 4 · Việt Nam từ năm 1954 đến năm 1975</span><span class="small muted">0/3</span></div><div class="pbar"><i style="width:0%"></i></div></div><div class="ov-chapter"><div class="row-between"><span>Chương 5 · Việt Nam từ năm 1975 đến năm 1986</span><span class="small muted">0/3</span></div><div class="pbar"><i style="width:0%"></i></div></div><div class="ov-chapter"><div class="row-between"><span>Chương 6 · Việt Nam từ năm 1986 đến nay</span><span class="small muted">0/3</span></div><div class="pbar"><i style="width:0%"></i></div></div><div class="row-between mt-16"><a class="btn btn-sm" href="#">Quiz toàn quyển</a><a class="btn btn-sm" href="#">Dòng thời gian</a></div></section><section class="card "><div class="row-between mb-16"><h3 class="card-title">Việc cần làm</h3><span class="badge badge-danger">3 việc</span></div><div class="todo-item"><div><strong>Trình bày quá trình thành lập và phát triển của ASEAN</strong><p>Hạn nộp 18/12/2026 · <span class="badge badge-danger">Quá hạn 6 ngày</span> · <span class="badge badge-danger">Giáo viên trả lại</span></p></div><a class="btn btn-sm btn-primary" href="#">Làm lại</a></div><div class="todo-item late"><div><strong>Đánh giá ý nghĩa của Đại thắng mùa Xuân 1975</strong><p>Hạn nộp 23/12/2026 · <span class="badge badge-danger">Quá hạn 1 ngày</span></p></div><a class="btn btn-sm btn-primary" href="#">Nộp bài</a></div><div class="todo-item"><div><strong>Việt Nam hội nhập quốc tế: cơ hội và thách thức</strong><p>Hạn nộp 05/01/2027 · <span class="badge badge-info">Còn 12 ngày</span></p></div><a class="btn btn-sm btn-primary" href="#">Nộp bài</a></div><div class="divider"></div><p class="kicker">Đã nộp · đang chờ chấm</p><div class="agenda"><div class="agenda-row"><time>Chờ chấm</time><div><strong>Những thành tựu của công cuộc Đổi mới từ 1986</strong><p>Đã nộp 08:10 26/12/2026 · đúng hạn</p></div></div></div><div class="divider"></div><p class="kicker">Nhận xét mới của giáo viên</p><div class="agenda"><div class="agenda-row"><time>6.5 điểm</time><div><strong>Trình bày quá trình thành lập và phát triển của ASEAN</strong><p>“Bài chưa trả lời đúng yêu cầu của đề. Em đọc lại SGK và làm lại phần diễn biến.”</p></div></div><div class="agenda-row"><time>8.5 điểm</time><div><strong>So sánh chiến lược "Chiến tranh cục bộ" và "Việt Nam hóa chiến tranh"</strong><p>“Cần bổ sung địa danh và nhân vật liên quan để bài thuyết phục hơn.”</p></div></div><div class="agenda-row"><time>9 điểm</time><div><strong>Phân tích ý nghĩa chiến thắng Điện Biên Phủ 1954</strong><p>“Trình bày mạch lạc, xác định đúng mốc thời gian. Chú ý diễn đạt chặt chẽ hơn ở phần ý nghĩa.”</p></div></div></div><a class="btn btn-sm mt-16" href="#">Mở bài tập của tôi →</a></section></div><div class="split mt-24"><section class="card "><div class="row-between mb-8"><h3 class="card-title">Thành tích &amp; huy hiệu</h3><a class="btn btn-sm" href="#">Xem tất cả</a></div><div class="pos-banner" title="Cộng riêng, không tính vào EXP"><span class="pos-ic">⭐</span><div><b>Điểm tích cực: 0</b><small>Xin giáo viên cấp quyền xem bài khối khác để nhận thêm điểm</small></div></div><div class="badge-grid compact"><div class="ach on" title="Người đọc chăm chỉ — Đánh dấu đã học 5 bài"><span class="ach-ic">📖</span><b>Người đọc chăm chỉ</b><small>Đã đạt · Đánh dấu đã học 5 bài</small></div><div class="ach" title="Mọt sử — Đánh dấu đã học 12 bài"><span class="ach-ic">📚</span><b>Mọt sử</b><small>7/12 · Đánh dấu đã học 12 bài</small></div><div class="ach" title="Bậc thầy sử học — Đánh dấu đã học 20 bài"><span class="ach-ic">🏛️</span><b>Bậc thầy sử học</b><small>7/20 · Đánh dấu đã học 20 bài</small></div><div class="ach on" title="Tiếng nói đầu tiên — Gửi ý kiến đầu tiên trong topic"><span class="ach-ic">💬</span><b>Tiếng nói đầu tiên</b><small>Đã đạt · Gửi ý kiến đầu tiên trong topic</small></div><div class="ach on" title="Thảo luận tích cực — Gửi 4 ý kiến trong các topic"><span class="ach-ic">🔥</span><b>Thảo luận tích cực</b><small>Đã đạt · Gửi 4 ý kiến trong các topic</small></div><div class="ach" title="Nhà hùng biện — Gửi 10 ý kiến trong các topic"><span class="ach-ic">🎤</span><b>Nhà hùng biện</b><small>4/10 · Gửi 10 ý kiến trong các topic</small></div><div class="ach on" title="Nộp bài đúng hẹn — Nộp đúng hạn 3 bài tập"><span class="ach-ic">✅</span><b>Nộp bài đúng hẹn</b><small>Đã đạt · Nộp đúng hạn 3 bài tập</small></div><div class="ach" title="Chuyên cần — Nộp đủ mọi bài tập đã đến hạn"><span class="ach-ic">🏅</span><b>Chuyên cần</b><small>0/1 · Nộp đủ mọi bài tập đã đến hạn</small></div><div class="ach" title="Điểm giỏi — Có 3 bài tự luận đạt từ 8 điểm"><span class="ach-ic">⭐</span><b>Điểm giỏi</b><small>2/3 · Có 3 bài tự luận đạt từ 8 điểm</small></div><div class="ach" title="Người tìm hiểu nhân vật — Đọc hết hồ sơ của 5 nhân vật lịch sử"><span class="ach-ic">👤</span><b>Người tìm hiểu nhân vật</b><small>0/5 · Đọc hết hồ sơ của 5 nhân vật lịch sử</small></div><div class="ach" title="Người sưu tầm tư liệu — Có 1 tư liệu được giáo viên duyệt"><span class="ach-ic">🗂️</span><b>Người sưu tầm tư liệu</b><small>0/1 · Có 1 tư liệu được giáo viên duyệt</small></div></div></section><section class="card "><div class="row-between mb-8"><h3 class="card-title">Topic thảo luận của lớp</h3><a class="btn btn-sm" href="#">Mở thảo luận</a></div><div class="agenda"><div class="agenda-row"><time>15 ý kiến</time><div><strong><a href="#">Thảo luận: ASEAN mang lại cơ hội và thách thức gì cho Việt Nam?</a></strong><p>22/12/2026</p></div></div><div class="agenda-row"><time>13 ý kiến</time><div><strong><a href="#">Chuẩn bị bài: Chiến thắng Điện Biên Phủ và Hiệp định Genève</a></strong><p>19/12/2026</p></div></div></div></section></div></div></div></main><footer class="site-footer"><div class="wrap footer-inner"><div><strong style="color:var(--ink)">Sử Việt</strong> · TimeLine học Lịch sử THPT · 2026 - 2027</div><div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/timeline">Dòng thời gian</button><button data-nav="#/login">Đăng nhập</button></div></div></footer></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+
+
+
+</body>
+</html>

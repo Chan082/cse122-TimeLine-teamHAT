@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>teacher-event-manage — TimeLine</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Bỏ qua, vào nội dung chính</a>
+  <div id="app"><header class="site-header"><div class="wrap header-inner"><button class="logo" data-logo-home="" aria-label="Sử Việt"><span class="logo-mark">S</span><span class="logo-text"><strong>Sử Việt</strong><small>TimeLine học Lịch sử THPT</small></span></button><nav class="nav-main"><button data-nav="#/teacher" class="">Tổng quan</button><button data-nav="#/teacher/classes" class="">Lớp học</button><button data-nav="#/library" class="">Thư viện 3 khối</button><button data-nav="#/timeline" class="">Dòng thời gian</button><button data-nav="#/teacher/assignments" class="">Bài tập học sinh</button><button data-nav="#/manage" class="active">Quản lý nội dung</button><button data-nav="#/more" class="">Khác</button></nav><div class="header-actions"><button class="icon-btn" data-theme-toggle="" title="Chuyển nền sáng / tối" aria-label="Chuyển nền sáng / tối"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg></button><button class="icon-btn bell" data-nav="#/notifications" title="Thông báo" aria-label="Thông báo, 6 chưa đọc"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg><span class="bell-dot" aria-hidden="true">6</span></button>
+      <div class="user-menu" id="user-menu">
+        <button class="user-chip" data-user-menu-toggle="" aria-haspopup="true" aria-expanded="false" title="Tài khoản">
+          <span class="avatar">QD</span>
+          <span class="user-meta"><span class="u-name">Quang Dũng</span><span class="u-code">Giáo viên</span></span>
+          <span class="user-caret"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></span>
+        </button>
+        <div class="user-menu-pop" id="user-menu-pop" role="menu" aria-label="Menu tài khoản">
+          <div class="user-menu-head">
+            <div class="user-menu-head-name">Lê Quang Dũng</div>
+            <div class="user-menu-head-sub">Giáo viên</div>
+          </div>
+          <button class="user-menu-item" data-nav="#/profile" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path> <circle cx="12" cy="7" r="4"></circle></svg></span><span>Hồ sơ cá nhân</span></button>
+          <button class="user-menu-item" data-nav="#/notifications" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"></path> <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"></path></svg></span><span>Thông báo (6)</span></button><button class="user-menu-item" data-nav="#/teacher/access" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"></rect> <path d="M7 11V7a5 5 0 0 1 9.9-1"></path></svg></span><span>Yêu cầu xem bài</span></button><button class="user-menu-item" data-nav="#/settings" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path> <circle cx="12" cy="12" r="3"></circle></svg></span><span>Cài đặt</span></button>
+          <button class="user-menu-item" data-nav="#/guide" role="menuitem"><span class="mi">?</span><span>Hướng dẫn sử dụng</span></button>
+          <div class="user-menu-sep"></div>
+          <button class="user-menu-item danger" data-logout="" role="menuitem"><span class="mi"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path> <polyline points="16 17 21 12 16 7"></polyline> <line x1="21" x2="9" y1="12" y2="12"></line></svg></span><span>Đăng xuất</span></button>
+        </div>
+      </div></div></div></header><main id="main" tabindex="-1" class="app-main"><div id="view"><div class="wrap"><div class="page-head"><div><span class="kicker">Giáo viên</span><h1>Quản lý nội dung</h1><p>Đăng, sửa, xóa tư liệu và nhân vật lịch sử; duyệt bài đăng của học sinh; tạo topic thảo luận cho lớp. Mọi thao tác xóa đều hỏi lại để xác nhận.</p></div></div><div class="tabs"><a class="tab active" href="#"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m16 6 4 14"></path> <path d="M12 6v14"></path> <path d="M8 8v12"></path> <path d="M4 4v16"></path></svg> Tư liệu lịch sử</a><a class="tab " href="#"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path> <circle cx="12" cy="7" r="4"></circle></svg> Nhân vật lịch sử</a><a class="tab " href="#"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg> Duyệt bài học sinh (2)</a><a class="tab " href="#"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"></path></svg> Topic thảo luận</a><a class="tab " href="#"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15"></path> <path d="M11 12 5.12 2.2"></path> <path d="m13 12 5.88-9.8"></path> <path d="M8 7h8"></path> <circle cx="12" cy="17" r="5"></circle> <path d="M12 18v-2h-.5"></path></svg> Huy hiệu</a></div><div class="row-between mb-16"><span class="small muted">13 tư liệu (gồm bản demo và bài học sinh gửi)</span><button class="btn btn-primary" data-new-doc="">+ Đăng tư liệu</button></div><div class="table-wrap"><table><thead><tr><th>Tiêu đề</th><th>Thời kỳ</th><th>Người đăng</th><th>Trạng thái</th><th></th></tr></thead><tbody><tr><td><b>Hội nghị Diên Hồng - tiếng nói của lòng dân</b></td><td>Triều Trần</td><td>Đỗ Khánh Linh</td><td><span class="badge badge-warning">Chờ duyệt</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-hs-2">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-hs-2">Xóa</button></div></td></tr><tr><td><b>Chiến thắng Rạch Gầm - Xoài Mút năm 1785</b></td><td>Triều Tây Sơn</td><td>Vũ Hoàng Nam</td><td><span class="badge badge-warning">Chờ duyệt</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-hs-3">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-hs-3">Xóa</button></div></td></tr><tr><td><b>Vì sao Lý Thái Tổ dời đô về Thăng Long?</b></td><td>Triều Lý</td><td>Phạm Gia Bảo</td><td><span class="badge badge-warning">Chờ duyệt</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-hs-1">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-hs-1">Xóa</button></div></td></tr><tr><td><b>Cách mạng tháng Tám 1945 và Tuyên ngôn Độc lập</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Nguyễn &amp; cận đại</td><td>Lê Quang Dũng</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-cmt8">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-cmt8">Xóa</button></div></td></tr><tr><td><b>Nhà nước Văn Lang và các vua Hùng</b> <span class="badge badge-neutral">Demo</span></td><td>Hồng Bàng &amp; Văn Lang – Âu Lạc</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-vanlang">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-vanlang">Xóa</button></div></td></tr><tr><td><b>Khởi nghĩa Hai Bà Trưng (năm 40)</b> <span class="badge badge-neutral">Demo</span></td><td>Bắc thuộc &amp; các cuộc khởi nghĩa</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-haibatrung">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-haibatrung">Xóa</button></div></td></tr><tr><td><b>Kháng chiến chống Tống (1075 – 1077) và bài thơ “Nam quốc sơn hà”</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Lý</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-nhunguyet-1077">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-nhunguyet-1077">Xóa</button></div></td></tr><tr><td><b>Năm 1285: Khi Hưng Đạo Vương mất Thăng Long nhưng không mất cuộc chiến</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Trần</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-1285-hungdao">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-1285-hungdao">Xóa</button></div></td></tr><tr><td><b>Nùng Trí Cao – vị thủ lĩnh vùng biên cương khiến nhà Tống phải dè chừng</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Lý</td><td>Lê Quang Dũng</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-nungtricao">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-nungtricao">Xóa</button></div></td></tr><tr><td><b>Nhà Hậu Trần thất bại vì đâu?</b> <span class="badge badge-neutral">Demo</span></td><td>Hồ &amp; Hậu Trần</td><td>Lê Quang Dũng</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-hautran">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-hautran">Xóa</button></div></td></tr><tr><td><b>Chiến thắng Bạch Đằng năm 938 và sự nghiệp của Ngô Quyền</b> <span class="badge badge-neutral">Demo</span></td><td>Ngô – Đinh – Tiền Lê</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-bachdang-938">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-bachdang-938">Xóa</button></div></td></tr><tr><td><b>Hội nghị Diên Hồng và hào khí Đông A</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Trần</td><td>Nguyễn Thu Hương</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-diennhong-1284">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-diennhong-1284">Xóa</button></div></td></tr><tr><td><b>Hoàng đế Quang Trung và chiến thắng Ngọc Hồi – Đống Đa</b> <span class="badge badge-neutral">Demo</span></td><td>Triều Tây Sơn</td><td>Lê Quang Dũng</td><td><span class="badge badge-success">Đã đăng</span></td><td><div class="u-91294d"><a class="btn btn-sm" href="#">Xem</a><button class="btn btn-sm" data-edit-doc="a-tayson-ngochoi">Sửa</button><button class="btn btn-sm btn-danger-o" data-del-doc="a-tayson-ngochoi">Xóa</button></div></td></tr></tbody></table></div></div></div></main><footer class="site-footer"><div class="wrap footer-inner"><div><strong class="u-f7d924">Sử Việt</strong> · TimeLine học Lịch sử THPT · 2026 - 2027</div><div class="footer-links"><button data-nav="#/library">Thư viện bài học</button><button data-nav="#/timeline">Dòng thời gian</button><button data-nav="#/login">Đăng nhập</button></div></div></footer></div>
+  <div id="toast" aria-live="polite"></div>
+  <div id="modal-root"></div>
+
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV1 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV1 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV2 -->
+       <!-- SV3 -->
+       <!-- SV3 -->
+       <!-- SV2 -->
+
+
+
+
+
+</body></html>
