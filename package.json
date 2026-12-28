@@ -1,0 +1,11 @@
+{
+  "name": "su-viet-timeline",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sử Việt — TimeLine học Lịch sử THPT (site tĩnh HTML/CSS/JS thuần, không cần build)",
+  "scripts": {
+    "start": "node server.js",
+    "start:static": "python -m http.server 8000",
+    "check": "node tools/check.js"
+  }
+}
