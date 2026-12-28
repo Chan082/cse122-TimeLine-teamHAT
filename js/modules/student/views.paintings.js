@@ -12,7 +12,7 @@
       (hs.explain ? '<p>' + esc(hs.explain) + '</p>' : '') +
       (l.f ? '<p><b>Bối cảnh:</b> ' + esc(l.f) + '</p>' : '') +
       (l.s ? '<p><b>Ý nghĩa:</b> ' + esc(l.s) + '</p>' : '') +
-      (y != null ? '<p><a href="#/timeline/' + y + '" data-tl>Xem mốc ' + y + ' trên dòng thời gian →</a></p>' : '');
+      (y != null ? '<p><a href="#/timeline/' + y + '" data-tl>Xem mốc ' + y + (' trên dòng thời gian '+SV.icon('arrow-right')+'</a></p>') : '');
   }
 
   /* Quiz tại một điểm trên tranh: mở modal từng câu theo điểm bấm */
@@ -32,7 +32,7 @@
         });
         root.querySelector('#hs-result').innerHTML =
           '<div class="notice mt-16" data-css="border-color:' + (ok ? 'var(--teal)' : 'var(--red)') + '">' +
-          (ok ? '<b>✔ Chính xác!</b>' : '<b>✘ Chưa đúng.</b>') +
+          (ok ? ('<b>'+SV.icon('check')+' Chính xác!</b>') : ('<b>'+SV.icon('x')+' Chưa đúng.</b>')) +
           explainHtml(painting, hs) + '</div>' +
           '<button class="btn btn-primary btn-block mt-16" id="hs-done">Tiếp tục khám phá tranh</button>';
         root.querySelectorAll('[data-tl]').forEach((a) => a.addEventListener('click', close));
@@ -86,7 +86,7 @@
     const prev = isStudent ? S.paintingScoreOf(user.id, lesson.id) : null;
 
     const html = '<div class="wrap">' +
-      U.pageHeader('Tranh tương tác · Lịch sử ' + grade, painting.title, 'Ôn tập cuối bài “' + lesson.t + '”.', '<a class="btn btn-ghost" href="#/library/' + grade + '/' + esc(lesson.id) + '">← Về bài học</a>') +
+      U.pageHeader('Tranh tương tác · Lịch sử ' + grade, painting.title, 'Ôn tập cuối bài “' + lesson.t + '”.', '<a class="btn btn-ghost" href="#/library/' + grade + '/' + esc(lesson.id) + ('">'+SV.icon('arrow-left')+' Về bài học</a>')) +
       U.card('<div class="notice">Bấm vào từng <b>chấm đỏ</b> trên tranh để trả lời câu hỏi. Trả lời hết ' + hs.length + ' điểm để ghi nhận kết quả.' +
         (isStudent ? ' <span id="pt-progress"></span>' : '') + '</div>' +
         (painting.desc ? '<p class="u-f8d486 muted mt-16">' + esc(painting.desc) + '</p>' : '') +
@@ -112,7 +112,7 @@
             const score = Math.round((correct / hs.length) * 100) / 10;
             if (isStudent) S.savePaintingScore(user.id, painting.id, correct, hs.length);
             el.querySelector('#pt-result').innerHTML = '<div class="u-244e0a notice mt-16"><b>Hoàn thành!</b> ' + correct + '/' + hs.length + ' câu đúng · ' + score + '/10' + (isStudent ? ' · +15 EXP lần đầu' : '') + '</div>' +
-              '<h3 class="card-title mt-16">Xem lại và giải thích</h3>' + hs.map((q, i) => '<details class="notice mt-16"><summary>' + (chosen[q.id] === q.correct ? '✔ ' : '✘ ') + 'Câu ' + (i + 1) + ': ' + esc(q.question) + '</summary>' +
+              '<h3 class="card-title mt-16">Xem lại và giải thích</h3>' + hs.map((q, i) => '<details class="notice mt-16"><summary>' + (chosen[q.id] === q.correct ? (SV.icon('check')+' ') : (SV.icon('x')+' ')) + 'Câu ' + (i + 1) + ': ' + esc(q.question) + '</summary>' +
                 '<p>Bạn chọn: ' + esc(q.options[chosen[q.id]]) + '</p>' + explainHtml(painting, q) + '</details>').join('');
           }
         });
