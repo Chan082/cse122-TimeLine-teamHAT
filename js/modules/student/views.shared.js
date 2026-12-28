@@ -1,4 +1,4 @@
-/* [SV1] Sử Việt — màn hình học sinh (tổng quan, thư viện, sổ tay, quiz, bài tập, hồ sơ). Trình soạn bài học → views.lesson-editor.js (SV2); Hướng dẫn → views.guide.js (SV3). Gốc: các màn hình dùng chung: tổng quan, thư viện, dòng chảy, ôn tập, bài tập, thông tin cá nhân */
+/* [SV1] Sử Việt — màn hình học sinh (tổng quan, thư viện, sổ tay, quiz, bài tập, hồ sơ). Trình soạn bài học -> views.lesson-editor.js (SV2); Hướng dẫn -> views.guide.js (SV3). Gốc: các màn hình dùng chung: tổng quan, thư viện, dòng chảy, ôn tập, bài tập, thông tin cá nhân */
 (function () {
   const S = SV.store, U = SV.ui, esc = U.esc;
 
@@ -36,7 +36,7 @@
   function yearJump(lesson, cls) {
     const y = parseYear(lesson && lesson.date);
     if (y == null) return '';
-    return '<a class="tl-jump ' + (cls || '') + '" href="#/timeline/' + y + '" title="Mở năm ' + (y < 0 ? (-y) + ' TCN' : y) + ' trên Dòng lịch sử">🕰️ Đến năm ' + (y < 0 ? (-y) + ' TCN' : y) + ' trên timeline ↗</a>';
+    return '<a class="tl-jump ' + (cls || '') + '" href="#/timeline/' + y + '" title="Mở năm ' + (y < 0 ? (-y) + ' TCN' : y) + (' trên Dòng lịch sử">'+SV.icon('clock')+' Đến năm ') + (y < 0 ? (-y) + ' TCN' : y) + (' trên timeline '+SV.icon('arrow-up-right')+'</a>');
   }
   function daysLeft(due) {
     if (!due) return null;
@@ -182,7 +182,7 @@
       '<div class="split">' +
       U.card('<div class="row-between mb-16"><h3 class="card-title">Bài đang học</h3>' + U.badge('Lịch sử ' + grade, 'neutral') + '</div>' +
         (stats.next ? '<div class="now-card"><span class="kicker">Tiếp theo</span><h4>' + esc(stats.next.t) + '</h4><p class="small muted">' + esc(stats.next.chapterTitle) + ' · ' + esc(stats.next.pl || '') + '</p>' +
-          '<a class="btn btn-primary btn-sm mt-16" href="#/library/' + grade + '/' + stats.next.id + '">Vào bài học →</a></div>'
+          '<a class="btn btn-primary btn-sm mt-16" href="#/library/' + grade + '/' + stats.next.id + ('">Vào bài học '+SV.icon('arrow-right')+'</a></div>')
           : '<div class="notice">Bạn đã học xong toàn bộ ' + stats.total + ' bài của khối ' + grade + '. Có thể ôn tập bằng quiz toàn quyển hoặc tranh tương tác cuối mỗi bài.</div>') +
         (stats.last ? '<p class="small muted mt-16">Bài học gần nhất: <b>' + esc(stats.last.t) + '</b></p>' : '') +
         '<div class="divider"></div><div class="row-between mb-8"><p class="u-1386d5 kicker">Tiến độ từng chương</p><span class="small muted">' + stats.percent + '%</span></div>' + chapterRows +
@@ -192,7 +192,7 @@
         (waitRows ? '<div class="divider"></div><p class="kicker">Đã nộp · đang chờ chấm</p><div class="agenda">' + waitRows + '</div>' : '') +
         '<div class="divider"></div><p class="kicker">Nhận xét mới của giáo viên</p>' +
         (fbRows ? '<div class="agenda">' + fbRows + '</div>' : '<p class="small muted">Chưa có nhận xét nào.</p>') +
-        '<a class="btn btn-sm mt-16" href="#/tasks">Mở bài tập của tôi →</a>') +
+        ('<a class="btn btn-sm mt-16" href="#/tasks">Mở bài tập của tôi '+SV.icon('arrow-right')+'</a>')) +
       '</div>' +
       '<div class="split mt-24">' +
       U.card('<div class="row-between mb-8"><h3 class="card-title">Thành tích & huy hiệu</h3><a class="btn btn-sm" href="#/profile">Xem tất cả</a></div>' + G.badgeGrid(user.id, { compact: true })) +
@@ -261,7 +261,7 @@
   /* ====================== SỔ TAY: GHI CHÚ & MINDMAP ====================== */
   const uid = (p) => p + '-' + Math.random().toString(36).slice(2, 9);
   /* Mindmap cá nhân của học sinh: node tự do kéo thả + cạnh nối, lưu theo bài */
-  /* Node mindmap: ô trên = ý chính; ô dưới gắn liền = diễn giải (nếu cần). Không có diễn giải → chỉ 1 ô (node chính) */
+  /* Node mindmap: ô trên = ý chính; ô dưới gắn liền = diễn giải (nếu cần). Không có diễn giải -> chỉ 1 ô (node chính) */
   function mmInner(n) {
     const d = String(n.detail || '').trim();
     return '<div class="mm-main">' + esc(n.text) + '</div>' + (d ? '<div class="mm-detail">' + esc(d) + '</div>' : '');
@@ -272,8 +272,8 @@
     const note = S.noteOf(user.id, lesson.id);
     const mm = S.mindmapOf(user.id, lesson.id);
     const html = '<div class="notebook">' +
-      '<div class="notebook-tabs"><button class="nb-tab active" data-nbtab="note">📝 Ghi chú của tôi</button>' +
-      '<button class="nb-tab" data-nbtab="mind">🧩 Mindmap của tôi</button>' + yearJump(lesson, 'nb-jump') + '</div>' +
+      ('<div class="notebook-tabs"><button class="nb-tab active" data-nbtab="note">'+SV.icon('notebook-pen')+' Ghi chú của tôi</button>') +
+      ('<button class="nb-tab" data-nbtab="mind">'+SV.icon('puzzle')+' Mindmap của tôi</button>') + yearJump(lesson, 'nb-jump') + '</div>' +
       '<div class="nb-pane" data-nbpane="note">' +
       '<textarea class="textarea nb-note" id="nb-note" placeholder="Viết ghi chú của bạn về bài ' + esc(lesson.t) + '...">' + esc(note) + '</textarea>' +
       '<div class="row-between mt-8"><small class="muted" id="nb-note-meta"></small>' +
@@ -469,10 +469,10 @@
       if (finished) return; finished = true;
       window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll);
       S.markLesson(user.id, lesson.id);
-      set(1); bar.classList.add('done'); txt.textContent = 'Đã nhận +' + exp + ' EXP'; bar.querySelector('.la-exp-ic').textContent = '✓';
+      set(1); bar.classList.add('done'); txt.textContent = 'Đã nhận +' + exp + ' EXP'; bar.querySelector('.la-exp-ic').innerHTML = SV.icon('check');
       U.toast('Bạn đã đọc hết bài · +' + exp + ' EXP');
       const tocBtn = el.querySelector('.lesson-link.active');
-      if (tocBtn && !tocBtn.querySelector('.learned-ic')) tocBtn.insertAdjacentHTML('beforeend', '<span class="learned-ic" title="Đã học">✓</span>');
+      if (tocBtn && !tocBtn.querySelector('.learned-ic')) tocBtn.insertAdjacentHTML('beforeend', ('<span class="learned-ic" title="Đã học">'+SV.icon('check')+'</span>'));
       const cnt = el.querySelector('#lib-learned-count'); if (cnt) cnt.textContent = String((Number(cnt.textContent) || 0) + 1);
     }
     function update() {
@@ -550,7 +550,7 @@
           const locked = !allowed(l);
           return '<button class="lesson-link ' + (current && l.id === current.id ? 'active' : '') + (locked ? ' locked' : '') + '" data-lesson="' + l.id + '"' + (locked ? ' data-locked="1"' : '') + '>' +
             '<span class="n">' + esc(l.n) + '</span><span>' + esc(l.t) + '</span>' +
-            (locked ? '<span class="lock-ic" title="' + (isStudent ? 'Bài khối khác: xin quyền ở Dòng thời gian' : 'Đăng nhập để xem') + '">🔒</span>' : (isStudent && done[l.id] ? '<span class="learned-ic" title="Đã học">✓</span>' : '')) + '</button>';
+            (locked ? '<span class="lock-ic" title="' + (isStudent ? 'Bài khối khác: xin quyền ở Dòng thời gian' : 'Đăng nhập để xem') + ('">'+SV.icon('lock')+'</span>') : (isStudent && done[l.id] ? ('<span class="learned-ic" title="Đã học">'+SV.icon('check')+'</span>') : '')) + '</button>';
         }).join('') + '</div></div>';
     }).join('');
 
@@ -565,14 +565,14 @@
         rs.map((r) => '<tr' + (hl && hl === r.id ? ' class="hl"' : '') + '><td><b>' + esc(r.when) + '</b></td><td>' + (r.id ? '<a href="#/library/' + grade + '/' + esc(r.id) + '">' + esc(r.what) + '</a>' : esc(r.what)) + '</td></tr>').join('') + '</tbody></table></div>';
       const sibRows = sibs.map((l) => ({ id: l.id, when: l.date ? fmtYear(l.date) : shortPeriod(l.p), what: l.t })).filter((r) => allowed(S.lessonById(r.id)));
       const expBar = isStudent ? '<div class="la-expbar' + (learned ? ' done' : '') + '" id="la-expbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + (learned ? 100 : 0) + '">' +
-        '<span class="la-exp-ic">' + (learned ? '✓' : '▣') + '</span><span class="la-exp-t" id="la-exp-t">' + (learned ? 'Đã nhận +' + exp + ' EXP' : 'Đọc hết bài để nhận +' + exp + ' EXP') + '</span>' +
+        '<span class="la-exp-ic">' + (learned ? SV.icon('check') : SV.icon('square')) + '</span><span class="la-exp-t" id="la-exp-t">' + (learned ? 'Đã nhận +' + exp + ' EXP' : 'Đọc hết bài để nhận +' + exp + ' EXP') + '</span>' +
         '<span class="la-exp-track"><i id="la-exp-fill" data-css="width:' + (learned ? 100 : 0) + '%"></i></span><b class="la-exp-pct" id="la-exp-pct">' + (learned ? '100%' : '0%') + '</b></div>' : '';
       const banner = '<img class="la-banner" src="' + esc(current.imageUrl || SV.art.lessonBanner(current)) + '" alt="" loading="lazy">';
       const cLink = (c) => {
         const l = c.kind === 'lesson' ? S.lessonById(c.id) : null;
         const rel = c.link && c.link.relation ? '<small class="muted"> · ' + esc(c.link.relation) + '</small>' : '';
-        if (l && allowed(l)) return '<li><a class="la-xlink" href="#/library/' + l.grade + '/' + esc(l.id) + '">' + esc(c.title) + ' <span aria-hidden="true">→</span></a> <small class="muted">Bài ' + esc(l.n) + (c.date ? ' · ' + esc(fmtYear(c.date)) : '') + '</small>' + rel + '</li>';
-        if (l) return '<li><span class="la-xlink off" title="Bài này thuộc quyển sách bạn chưa mở được">' + esc(c.title) + ' 🔒</span> <small class="muted">Bài ' + esc(l.n) + '</small>' + rel + '</li>';
+        if (l && allowed(l)) return '<li><a class="la-xlink" href="#/library/' + l.grade + '/' + esc(l.id) + '">' + esc(c.title) + (' <span aria-hidden="true">'+SV.icon('arrow-right')+'</span></a> <small class="muted">Bài ') + esc(l.n) + (c.date ? ' · ' + esc(fmtYear(c.date)) : '') + '</small>' + rel + '</li>';
+        if (l) return '<li><span class="la-xlink off" title="Bài này thuộc quyển sách bạn chưa mở được">' + esc(c.title) + (' '+SV.icon('lock')+'</span> <small class="muted">Bài ') + esc(l.n) + '</small>' + rel + '</li>';
         return '<li>' + esc(c.title) + rel + '</li>';
       };
       const relFigs = S.relatedFigures(current).filter((f) => user || f.demo).slice(0, 8);
@@ -587,7 +587,7 @@
       const paintBlock = '<div class="lesson-block la-paint"><h3>Tranh tương tác</h3>' +
         '<p class="small muted">Bấm vào các chấm đỏ trên tranh để trả lời câu hỏi và ôn lại diễn biến của bài. Đây là phần ôn tập cuối bài thay cho quiz.</p>' +
         '<div class="u-c122bc row-between mt-16">' +
-        (isGuest ? '<a class="btn" href="#/login">🔒 Đăng nhập để mở tranh tương tác</a>' : '<a class="btn btn-primary" href="#/paintings/' + grade + '/' + esc(current.id) + '">🖼️ Mở tranh tương tác</a>') +
+        (isGuest ? ('<a class="btn" href="#/login">'+SV.icon('lock')+' Đăng nhập để mở tranh tương tác</a>') : '<a class="btn btn-primary" href="#/paintings/' + grade + '/' + esc(current.id) + ('">'+SV.icon('image')+' Mở tranh tương tác</a>')) +
         (isStudent ? '<span class="small muted">' + (sc ? 'Điểm cao nhất của bạn: <b>' + sc.best + '/10</b>' : 'Bạn chưa làm tranh này.') + '</span>' : '') +
         (isTeacher ? '<button class="btn" data-manage-painting>Quản lý tranh của bài</button>' : '') + '</div></div>';
 
@@ -605,8 +605,8 @@
       detail = U.card('<div id="lesson-card">' + expBar + banner +
         '<div class="lesson-head la-head"><div><p class="kicker">' + esc(book.title) + ' · ' + esc(current.chapterTitle || '') + ' · Bài ' + esc(current.n) + '</p>' +
         '<h2 class="la-title">' + esc(current.t) + '</h2></div></div>' +
-        '<div class="lesson-meta"><span class="meta-pill">📅 ' + esc(current.p || '') + '</span><span class="meta-pill">📍 ' + esc(current.pl || '') + '</span>' +
-        (current.fig && current.fig.length ? '<span class="meta-pill">👤 ' + esc(current.fig.join(', ')) + '</span>' : '') +
+        ('<div class="lesson-meta"><span class="meta-pill">'+SV.icon('calendar')+' ') + esc(current.p || '') + ('</span><span class="meta-pill">'+SV.icon('map-pin')+' ') + esc(current.pl || '') + '</span>' +
+        (current.fig && current.fig.length ? ('<span class="meta-pill">'+SV.icon('user')+' ') + esc(current.fig.join(', ')) + '</span>' : '') +
         (isStudent && sc ? '<span class="meta-pill">Tranh tương tác: ' + sc.best + '/10</span>' : '') + '</div>' +
         (yearJump(current) ? '<div class="mt-16">' + yearJump(current) + '</div>' : '') +
         (isGuest ? '<div class="notice mt-16">Đây là bài học xem thử dành cho khách. <a href="#/login">Đăng nhập</a> để đánh dấu đã học, làm tranh tương tác, ghi chú và mở toàn bộ sách của lớp.</div>' : '') +
@@ -708,7 +708,7 @@
             '<div class="quiz-progress"><i data-css="width:' + ((idx / bank.length) * 100) + '%"></i></div>' +
             U.card('<h3 class="u-7996ef">' + esc(q.q) + '</h3>' +
               q.o.map((o, i) => '<button class="option" data-opt="' + i + '"><span class="k">' + 'ABCD'[i] + '</span><span>' + esc(o) + '</span></button>').join('') +
-              '<div class="row-between mt-16"><button class="btn btn-ghost" data-prev ' + (idx === 0 ? 'disabled' : '') + '>← Trước</button><button class="btn btn-primary" data-next>Tiếp →</button></div>');
+              '<div class="row-between mt-16"><button class="btn btn-ghost" data-prev ' + (idx === 0 ? 'disabled' : '') + ('>'+SV.icon('arrow-left')+' Trước</button><button class="btn btn-primary" data-next>Tiếp '+SV.icon('arrow-right')+'</button></div>'));
           stage.querySelectorAll('[data-opt]').forEach((b) => b.addEventListener('click', () => { answers[idx] = Number(b.dataset.opt); render(); }));
           const prev = stage.querySelector('[data-prev]'); if (prev) prev.addEventListener('click', () => { idx--; render(); });
           stage.querySelector('[data-next]').addEventListener('click', () => { if (answers[idx] === undefined) { U.toast('Chọn một đáp án trước khi tiếp tục.', 'danger'); return; } idx++; render(); });
@@ -722,7 +722,7 @@
             '<div class="quiz-progress"><i data-css="width:' + ((correct / bank.length) * 100) + '%"></i></div>' +
             bank.map((q, i) => '<div class="mt-24"><p class="u-22f778">' + (i + 1) + '. ' + esc(q.q) + '</p>' +
               '<p class="small" data-css="color:' + (answers[i] === q.a ? '#1c6b40' : 'var(--red)') + ';font-weight:600;margin-top:6px">' +
-              (answers[i] === q.a ? '✔ Đúng' : '✘ Chọn: ' + 'ABCD'[answers[i]] + ' — Đáp án: ' + 'ABCD'[q.a]) + '</p>' +
+              (answers[i] === q.a ? (SV.icon('check')+' Đúng') : (SV.icon('x')+' Chọn: ') + 'ABCD'[answers[i]] + ' — Đáp án: ' + 'ABCD'[q.a]) + '</p>' +
               '<div class="explain">' + esc(q.e) + '</div></div>').join('') +
             '<div class="row-between mt-24"><a class="btn btn-ghost" href="#/library/' + grade + '">Về thư viện bài học</a><button class="btn btn-primary" data-again>Làm lại</button></div>');
         }

@@ -1,5 +1,5 @@
 /* [PHAN-CONG SV1] Sử Việt — Tầng dữ liệu · xác thực, tiến độ, quiz, sổ tay, tranh, bài xem thử cho khách.
-   Tách từ store.js; các phần nạp theo thứ tự store.core → student → teacher → content → api và chia sẻ qua SV._store. */
+   Tách từ store.js; các phần nạp theo thứ tự store.core -> student -> teacher -> content -> api và chia sẻ qua SV._store. */
 window.SV = window.SV || {};
 (function () {
   const ctx = SV._store = SV._store || {};
