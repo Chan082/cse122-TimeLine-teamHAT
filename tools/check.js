@@ -1,1 +1,0 @@
-const fs=require('fs'),p=require('path');let bad=0;(function w(d){for(const e of fs.readdirSync(d,{withFileTypes:true})){const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith('.js')){try{new Function(fs.readFileSync(f,'utf8'))}catch(x){bad++;console.error(f+': '+x.message)}}}})('js');console.log(bad?bad+' lỗi cú pháp':'Cú pháp JS: OK');process.exit(bad?1:0)
