@@ -105,7 +105,7 @@ Phân công chi tiết theo màn hình, tệp và nhánh Git: [docs/team-assignm
 - **Cổng dữ liệu** `js/api.js` + `js/api.supabase.js`: ưu tiên **Supabase** khi có mạng (`js/config.supabase.js` đã cấu hình publishable key) → `/api/db` của `node server.js` hoặc **MockAPI** → `localStorage` dự phòng (khoá `suviet-db-v6`, phiên `suviet-session-v6`). Mọi đọc/ghi đều đi qua `SV.api`.
 - **Mock server kèm sẵn** `server.js` (mặc định cổng 3000): phục vụ tệp tĩnh + `/api/db`, `/api/health`, `/api/<collection>`, lưu `data/db.json`.
 - **Phân quyền** tập trung tại `js/core/perm.js` (ma trận 4 vai trò `guest | student | teacher | admin`) và `GUARD` trong `js/main.js`; sai vai trò khi đã đăng nhập → trang 403, khách vào route riêng → `#/login` kèm thông báo.
-- **Giao diện**: CSS tách phần theo người phụ trách `css/p01…p23`, gom trong `css/style.css` (25 tệp `@import`); token màu trong `:root`, dark mode `[data-theme='dark']` có điều chỉnh tương phản chữ/hình; responsive tại 480 / 720 / 900 / 980 / 1000 / 1100 / 1180 px; tôn trọng `prefers-reduced-motion`.
+- **Giao diện**: CSS tách phần theo người phụ trách `css/p01…p24, utilities.css, icons.css, responsive.css`, gom trong `css/style.css` (26 tệp `@import`); token màu trong `:root`, dark mode `[data-theme='dark']` có điều chỉnh tương phản chữ/hình; responsive tại 480 / 720 / 900 / 980 / 1000 / 1100 / 1180 px; tôn trọng `prefers-reduced-motion`.
 - **Trạng thái đầy đủ**: đang tải, rỗng, thành công, lỗi (`css/p23-sv1-trang-thai.css`), vô hiệu hóa, đang chờ, bị từ chối, hoàn thành, đã hủy/lưu trữ (xem [docs/project-proposal.md](docs/project-proposal.md) mục 9).
 
 ### Cấu trúc thư mục
@@ -115,8 +115,8 @@ Phân công chi tiết theo màn hình, tệp và nhánh Git: [docs/team-assignm
 ├── index.html                 
 ├── pages/                      # 15 vỏ HTML mỏng cho 16 màn hình bắt buộc (mở trực tiếp được)
 ├── css/
-│   ├── style.css               # @import p01..p23 + responsive.css
-│   ├── p01…p23                 # từng phần giao diện theo người phụ trách
+│   ├── style.css               # @import p01..p24 + responsive.css
+│   ├── p01…p24                 # từng phần giao diện theo người phụ trách
 │   └── responsive.css          # bổ sung responsive
 ├── js/
 │   ├── config.js, api.js       # cấu hình MockAPI & cổng dữ liệu
@@ -137,7 +137,7 @@ Phân công chi tiết theo màn hình, tệp và nhánh Git: [docs/team-assignm
 ├── server.js                   # Node mock server + REST /api
 ├── tools/check.js              # kiểm tra cú pháp toàn bộ js
 ├── assets/dien-bien-phu.png    # ảnh minh họa chiến dịch Điện Biên Phủ (trang chủ & nền đăng nhập)
-├── data/                       # db.json (do server.js tạo khi chạy lần đầu)
+├── data/                       # db.json (dữ liệu mẫu có sẵn)
 ├── design/figma-link.txt       # tham chiếu thiết kế
 ├── docs/                       # hồ sơ dự án, báo cáo theo mốc, bảng công việc
 ├── supabase/                   # setup.sql, seed.sql
@@ -150,7 +150,7 @@ Phân công chi tiết theo màn hình, tệp và nhánh Git: [docs/team-assignm
 
 ## 6. Chạy thử
 
-> **Điểm quan trọng:** chạy terminal **tại đúng thư mục chứa `index.html`** (`.../cse122-timeline-teamXX/`), không phải thư mục nén `TimeLine-Moc3/`. Không cần `npm install`, không cần build. Mở qua HTTP server, **không mở trực tiếp `file:///.../index.html`** (dễ lệch tài nguyên tương đối và không gọi được `/api/db`).
+> **Điểm quan trọng:** chạy terminal **tại đúng thư mục chứa `index.html`** (`.../cse122-TimeLine-teamHAT/`), không phải thư mục nén `TimeLine-Moc3/`. Không cần `npm install`, không cần build. Mở qua HTTP server, **không mở trực tiếp `file:///.../index.html`** (dễ lệch tài nguyên tương đối và không gọi được `/api/db`).
 
 Không cần cài phụ thuộc (không có `node_modules`). Chỉ cần Python 3 hoặc Node.js.
 

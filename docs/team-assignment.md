@@ -1,7 +1,7 @@
 # Phân công nhóm — Sử Việt (team HAT)
 
 > Học phần CSE122 · Nhóm HAT · Cập nhật 25/12/2026
-> Tham chiếu: [screen-list.md](screen-list.md) · [task-board.md](task-board.md) · [git-workflow.md](git-workflow.md)
+> Tham chiếu: Bảng công việc trên LMS
 
 ## 1. Thành viên & vai trò
 
@@ -110,7 +110,6 @@ Nguyên tắc: tệp không thuộc phần mình thì **không sửa trực ti�
 - Commit theo Conventional Commits, scope ghi người phụ trách, ví dụ mẫu: `feat(sv2): giao bài có hạn nộp`, `fix(sv1): lưu điểm cao nhất khi làm quiz`, `style(sv3): căn header tại 720px`, `docs: hoàn thiện hồ sơ Mốc 1`. Mỗi commit một việc.
 - **Vòng review chéo:** SV1 review PR của SV2 → SV2 review PR của SV3 → SV3 review PR của SV1. Người review chạy `npm run check` và thử luồng chính trên tài khoản demo; PR phải điền [.github/pull_request_template.md](../.github/pull_request_template.md).
 - Cuối mỗi mốc: PR `dev → main`, gắn tag `moc-1`, `moc-2`, `moc-3`, `moc-4`.
-- Chi tiết quy trình: [git-workflow.md](git-workflow.md).
 
 ## 7. Định nghĩa hoàn thành (DoD) & 9 trạng thái
 
@@ -164,4 +163,4 @@ Mỗi video: có mặt + giọng nói người trình bày, chiếu mockup và s
 
 - Kênh chung: nhóm chat lớp (Zalo/Telegram/Discord) — điền link khi cần.
 - Họp định kỳ: thứ 6 hằng tuần; biên bản ngắn lưu trong `docs/reports/`.
-- Cập nhật tiến độ tại [task-board.md](task-board.md); mỗi PR gắn mã việc tương ứng.
+- Cập nhật tiến độ tại Bảng công việc trên LMS; mỗi PR gắn mã việc tương ứng.
