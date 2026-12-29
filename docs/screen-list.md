@@ -1,4 +1,5 @@
 # Danh sách màn hình — Sử Việt (team HAT)
+> **Lưu ý:** Mục 1–7 là bản khảo sát cũ ngày 06/12/2026 (`suviet-db-v3`, `js/app.js`). Bản hiện tại xem mục 8–9 (`suviet-db-v6`, `js/main.js`, đã có `#/forgot`, `#/settings`, `#/notifications`, `#/403`, `#/404`).
 
 - **Website:** https://chan082.github.io/cse122-TimeLine-teamHAT/#/
 - **Kho mã:** https://github.com/Chan082/cse122-TimeLine-teamHAT

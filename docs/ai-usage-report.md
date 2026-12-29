@@ -1,6 +1,6 @@
 # Báo cáo sử dụng công cụ AI trong dự án TimeLine
 
-> Đề tài **BTL-09 — TimeLine: Hệ thống hỗ trợ giảng dạy và học tập môn Lịch sử** (nhóm `cse122-timeline-teamXX`). Báo cáo kết hợp giữa **bảng tổng hợp prompt của nhóm (`Prompt.docx`)** và **đối chiếu thực tế mã nguồn Mốc 1, Mốc 2, Mốc 3**, nhằm vừa giữ nguyên prompt gốc, vừa phản ánh đúng mức độ sử dụng AI và trách nhiệm của nhóm.
+> Đề tài **BTL-09 — TimeLine: Hệ thống hỗ trợ giảng dạy và học tập môn Lịch sử** (nhóm `cse122-timeline-teamHAT`). Báo cáo kết hợp giữa **bảng tổng hợp prompt của nhóm (`Prompt.docx`)** và **đối chiếu thực tế mã nguồn Mốc 1, Mốc 2, Mốc 3**, nhằm vừa giữ nguyên prompt gốc, vừa phản ánh đúng mức độ sử dụng AI và trách nhiệm của nhóm.
 
 ## 1. Giới thiệu
 
@@ -97,7 +97,7 @@ Nhóm không dùng nguyên trạng mọi kết quả do AI đề xuất. Khi đ�
 - **Sửa lỗi kỹ thuật & giao diện**: sửa lỗi cú pháp dư ký tự đóng mảng trong `js/store.js` của bản web tĩnh (từng gây trắng trang); chỉnh popup menu avatar/tên đóng khi bấm ngoài/chọn mục; chỉnh tương phản chế độ sáng/tối; rà responsive và 4 trạng thái.
 - **Chuẩn hóa phân quyền**: đối chiếu từng mục `js/core/perm.js` với prompt; chốt "khách chỉ xem bản demo đã duyệt", "QTV không đăng/duyệt", "HS chỉ xem đúng khối lớp", "bài đã chấm chỉ xem nhận xét, không xóa", "xóa đều hỏi xác nhận".
 - **Rà nội dung lịch sử & tài liệu**: kiểm tra chính tả tiếng Việt, niên đại, địa điểm, tên sự kiện/nhân vật đối chiếu SGK 10/11/12; kiểm tra README (đường dẫn ảnh chụp, lệnh chạy, tài khoản demo), gom 16 ảnh giao diện thật vào `screenshots/` cạnh `README.md`.
-- **Điền thông tin thật & quy ước Git**: bổ sung `teamXX`, họ tên/MSSV/GitHub SV1–SV3, link Figma mở quyền xem; nhánh `feature/...`, commit Conventional Commits, PR có mô tả/ảnh và review.
+- **Điền thông tin thật & quy ước Git**: bổ sung `teamHAT`, họ tên/MSSV/GitHub SV1–SV3, link Figma mở quyền xem; nhánh `feature/...`, commit Conventional Commits, PR có mô tả/ảnh và review.
 
 **Đối chiếu chung cần duy trì:**
 - Giao diện triển khai bám sát thiết kế Figma đã thống nhất; tên chức năng, bố trí menu và luồng thao tác nhất quán giữa các trang.
@@ -125,7 +125,7 @@ Nhóm không dùng nguyên trạng mọi kết quả do AI đề xuất. Khi đ�
 
 1. **Chạy ứng dụng qua HTTP server (không dùng `file://`; không cần `npm install`/build)**:
    ```powershell
-   cd "<đường dẫn tới>\cse122-timeline-teamXX"   # đúng thư mục chứa index.html
+   cd "<đường dẫn tới>\cse122-timeline-teamHAT"   # đúng thư mục chứa index.html
    python -m http.server 8000
    # mở http://localhost:8000/index.html#/
    ```

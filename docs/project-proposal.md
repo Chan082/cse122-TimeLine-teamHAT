@@ -156,7 +156,7 @@ Nguyên tắc: làm **lát cắt dọc** — mỗi thành viên hoàn thiện tr
 
 - Khối lượng ~10/11/10 màn hình; chi tiết màn hình, tệp CSS/JS và nhánh Git trong [team-assignment.md](team-assignment.md).
 - Nhánh: `main`, `dev`, `feature/sv1-khach-hocsinh`, `feature/sv2-giaovien`, `feature/sv3-quantri-khampha` + nhánh con theo màn hình; PR vào `dev`, review chéo vòng SV1 → SV2 → SV3 → SV1.
-- Bảng công việc (thay LMS board) tại [task-board.md](task-board.md): mã việc, tệp/giao diện, phụ trách, deadline, nhánh, PR/commit, video OBS.
+- Bảng công việc (thay LMS board) tại Bảng công việc trên LMS: mã việc, tệp/giao diện, phụ trách, deadline, nhánh, PR/commit, video OBS.
 
 ## 13. Tiêu chí đánh giá & kiểm thử
 
