@@ -1,7 +1,7 @@
 # Phân công nhóm — Sử Việt (team HAT)
 
 > Học phần CSE122 · Nhóm HAT · Cập nhật 25/12/2026
-> Tham chiếu: Bảng công việc trên LMS · [git-workflow.md](git-workflow.md)
+> Tham chiếu: Bảng công việc trên LMS
 
 ## 1. Thành viên & vai trò
 
