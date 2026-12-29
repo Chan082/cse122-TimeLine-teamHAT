@@ -27,7 +27,7 @@
       '<section class="section"><div class="wrap"><div class="section-head"><div>' +
       '<span class="kicker">Mốc nổi bật</span><h2 class="section-title">Sáu mốc neo của chương trình</h2>' +
       '<p class="section-desc">Mỗi mốc mở ra một chuỗi nhân quả riêng. Bấm để xem bài học đầy đủ.</p></div>' +
-      '<a class="btn btn-ghost" href="#/timeline">Xem dòng thời gian →</a></div>' +
+      ('<a class="btn btn-ghost" href="#/timeline">Xem dòng thời gian '+SV.icon('arrow-right')+'</a></div>') +
       '<div class="rail">' + rail + '</div></div></section>' +
 
       '<section class="section"><div class="wrap"><div class="u-2a4dac grid grid-2">' +
@@ -36,9 +36,9 @@
         '<div class="row-between mt-24"><a class="btn btn-primary" href="#/login">Đăng nhập</a><a class="btn" href="#/register">Đăng ký</a></div>') +
       U.card('<span class="kicker">Tài khoản demo</span><p class="small muted mb-8">Mật khẩu chung <b>123456</b>. Bấm để đăng nhập nhanh.</p>' +
         '<div class="demo-list">' +
-        '<button class="demo-item" data-demo="minhanh@suviet.edu.vn"><span>🎒</span><span><strong>Học sinh · Nguyễn Minh Anh</strong><small>minhanh@suviet.edu.vn · lớp 12A1</small></span></button>' +
-        '<button class="demo-item" data-demo="huong.nguyen@suviet.edu.vn"><span>📚</span><span><strong>Giáo viên · Nguyễn Thu Hương</strong><small>huong.nguyen@suviet.edu.vn · 10A2, 11A7</small></span></button>' +
-        '<button class="demo-item" data-demo="admin@suviet.edu.vn"><span>🛡️</span><span><strong>Quản trị viên · Trần Hoài An</strong><small>admin@suviet.edu.vn</small></span></button>' +
+        ('<button class="demo-item" data-demo="minhanh@suviet.edu.vn"><span>'+SV.icon('backpack')+'</span><span><strong>Học sinh · Nguyễn Minh Anh</strong><small>minhanh@suviet.edu.vn · lớp 12A1</small></span></button>') +
+        ('<button class="demo-item" data-demo="huong.nguyen@suviet.edu.vn"><span>'+SV.icon('library')+'</span><span><strong>Giáo viên · Nguyễn Thu Hương</strong><small>huong.nguyen@suviet.edu.vn · 10A2, 11A7</small></span></button>') +
+        ('<button class="demo-item" data-demo="admin@suviet.edu.vn"><span>'+SV.icon('shield')+'</span><span><strong>Quản trị viên · Trần Hoài An</strong><small>admin@suviet.edu.vn</small></span></button>') +
         '</div>') +
       '</div></div></section>';
 
@@ -121,7 +121,7 @@
       '<p class="hint">Học sinh: mã lớp do giáo viên cấp (mã lớp quyết định khối thư viện). Giáo viên: mã kích hoạt của trường. Quản trị viên không tự đăng ký.</p>' +
       '<button class="btn btn-primary btn-block mt-8" id="rg-submit">Tạo tài khoản</button>' +
       '<div class="auth-foot">Nếu đã có tài khoản? <a href="#/login">Đăng nhập</a></div>' +
-      '<details class="auth-more"><summary>Mã lớp đang mở</summary><p>' + classes.map((c) => esc(c.name) + ' → <b>' + esc(c.code) + '</b>').join(' · ') + '</p>' +
+      '<details class="auth-more"><summary>Mã lớp đang mở</summary><p>' + classes.map((c) => esc(c.name) + (' '+SV.icon('arrow-right')+' <b>') + esc(c.code) + '</b>').join(' · ') + '</p>' +
       '<p>Mã kích hoạt giáo viên (demo): <b>' + esc(S.state.settings.teacherInvite) + '</b></p></details>'
     );
 
